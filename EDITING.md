@@ -376,6 +376,17 @@ Nothing in this repo needs editing to update the maps: rebuild the data there
 different data location, change `window.ERA5_DATA_BASE` in `era5.html`; to test
 a local copy, open `era5.html?data=http://127.0.0.1:8766/v1/`.
 
+## 8c. The ERA5 hourly explorer (`era5-hourly.html`)
+
+Nothing to rebuild: the page reads ERA5 straight from Google's public ARCO-ERA5
+Zarr store (`gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3`)
+through the Cloud Storage JSON endpoint, which allows cross-origin reads. Each
+hourly map of one variable is a ~2 MB chunk, decoded in the browser by
+`blosc-lz4.js`. New hours appear by themselves as Google extends the store (it
+lags real time by about a week). To add a variable, add a line to `VARS` in
+`era5-hourly.js` with its ARCO name (pressure-level fields don't work here:
+their chunks hold all 37 levels, ~60 MB per hour).
+
 ## 9. Update your CV
 
 Replace `files/cv.pdf`. A CV exported from Word can be ~8 MB because Word embeds

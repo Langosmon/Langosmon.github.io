@@ -121,6 +121,7 @@ Diagnostics app), and cards for the lab's other apps. See `EDITING.md` § 8.
 | `research.html`     | Research projects + publications list |
 | `science-maps.html` | Science Maps: ERA5 Streamlit apps (click to launch) + links to the Chavas lab's apps (vPI explorer, TC Viewer…) |
 | `era5.html`         | ERA5 monthly explorer (static, instant). Code: `era5-viewer.js`, `era5-colormaps.js`; data from the `Langosmon/era5-monthly-data` repo (GitHub Pages) |
+| `era5-hourly.html`  | ERA5 hourly explorer (1940–present, 0.25°). Code: `era5-hourly.js` + `blosc-lz4.js`; reads Google's public ARCO-ERA5 Zarr store directly from the browser (no server) |
 | `cv.html`           | CV embedded PDF + download |
 | `places.html`       | World map with clickable pins, "next stop" box, list of every stop; `places.html#<id>` opens an entry |
 | `agu26/`            | AGU26 poster QR landing: `index.html` forwards to `methods-brief.pdf` (never rename this folder) |

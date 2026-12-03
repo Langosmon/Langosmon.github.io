@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ERA5 hourly explorer · Jose Alfredo Ocegueda Sanchez</title>
+  <meta name="description" content="Any hour of ERA5 since 1940, at full 0.25° resolution, drawn in your browser: precipitation, OLR, clouds, water vapour, IVT, CAPE, sea-level pressure with isobars, winds, gusts and temperature." />
+
+  <link rel="canonical" href="https://langosmon.github.io/era5-hourly.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jose Alfredo Ocegueda Sanchez" />
+  <meta property="og:title" content="ERA5 hourly explorer · Jose Alfredo Ocegueda Sanchez" />
+  <meta property="og:description" content="Any hour of ERA5 since 1940 at 0.25°, drawn in your browser." />
+  <meta property="og:url" content="https://langosmon.github.io/era5-hourly.html" />
+  <meta property="og:image" content="https://langosmon.github.io/images/og-era5-hourly.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%80%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f4ed" media="(prefers-color-scheme: light)" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div data-nav="science" data-on-dark></div>
+
+  <section class="page-hero page-hero--compact">
+    <div class="page-hero__grid"></div>
+    <div class="wrap wrap--wide">
+      <div class="section-label" style="color:var(--on-ink-dim);">
+        <span class="num">02</span>
+        <span class="lang-en">Science Maps · ERA5 hourly</span><span class="lang-es">Mapas Científicos · ERA5 por hora</span>
+      </div>
+      <h1>
+        <span class="lang-en">Any hour, <em>since 1940.</em></span>
+        <span class="lang-es">Cualquier hora, <em>desde 1940.</em></span>
+      </h1>
+      <p>
+        <span class="lang-en">Every hour of ERA5 from 1940 to about a week ago, at full 0.25° resolution, read straight from the cloud by your browser. Pick a date and hour, press play to watch a day unfold, and drag, pinch or Shift-drag a box to zoom. It opens on Hurricane Otis making landfall in Acapulco.</span>
+        <span class="lang-es">Cada hora de ERA5 desde 1940 hasta hace una semana, a resolución completa de 0.25°, leída directo de la nube por tu navegador. Elige fecha y hora, dale play para ver pasar un día, y arrastra, pellizca o usa Shift + arrastrar para acercarte. Abre con el huracán Otis tocando tierra en Acapulco.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="block era5-block">
+    <div class="wrap wrap--wide">
+      <div class="era5" id="era5-hourly-app">
+        <p class="era5-boot">
+          <span class="lang-en">Loading the explorer…</span><span class="lang-es">Cargando el explorador…</span>
+        </p>
+      </div>
+      <p class="era5-credit">
+        <span class="lang-en">Data: ERA5 hourly reanalysis (Hersbach et al. 2020, Copernicus Climate Change Service / ECMWF; recent days are the preliminary ERA5T), read from Google's public Analysis-Ready, Cloud-Optimized copy (ARCO-ERA5; Carver &amp; Merose 2023). Precipitation and OLR are accumulated over the hour ending at the time shown. Pressure-level fields (e.g. 850-hPa winds) stay in the </span>
+        <span class="lang-es">Datos: reanálisis horario ERA5 (Hersbach et al. 2020, Servicio de Cambio Climático de Copernicus / ECMWF; los días recientes son el ERA5T preliminar), leído de la copia pública optimizada para la nube de Google (ARCO-ERA5; Carver y Merose 2023). La precipitación y la OLR se acumulan en la hora que termina a la hora mostrada. Los campos en niveles de presión (p. ej. vientos en 850 hPa) siguen en la </span>
+        <a href="https://era5hourlyapp-alfredocegueda.streamlit.app/" target="_blank" rel="noopener">pressure-level app ↗</a>.
+        <span class="lang-en">Monthly means and anomalies: <a href="era5.html">ERA5 monthly explorer</a>.</span>
+        <span class="lang-es">Medias mensuales y anomalías: <a href="era5.html">explorador mensual de ERA5</a>.</span>
+      </p>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <div data-tweaks></div>
+
+  <script src="data.js" defer></script>
+  <script src="world-geometry.js" defer></script>
+  <script src="era5-colormaps.js" defer></script>
+  <script src="blosc-lz4.js" defer></script>
+  <script src="era5-hourly.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -932,8 +932,8 @@ evidence: {
         label: { en: "My apps", es: "Mis apps" },
         title: { en: "ERA5, *any month or hour.*", es: "ERA5, *cualquier mes u hora.*" },
         desc: {
-          en: "The monthly explorer is precomputed and opens instantly. The hourly app still computes on demand from NCAR's archive, so it starts slower.",
-          es: "El explorador mensual está precalculado y abre al instante. La app por hora todavía calcula bajo demanda desde el archivo de NCAR, así que tarda más en arrancar.",
+          en: "Both explorers open instantly and never go to sleep: the monthly one reads precomputed maps, the hourly one reads ERA5 straight from the cloud. The classic app below covers pressure levels.",
+          es: "Ambos exploradores abren al instante y nunca se duermen: el mensual lee mapas precalculados y el horario lee ERA5 directo de la nube. La app clásica de abajo cubre los niveles de presión.",
         },
         links: [
           {
@@ -950,13 +950,26 @@ evidence: {
               { label: { en: "Data & build scripts", es: "Datos y scripts" }, url: "https://github.com/Langosmon/era5-monthly-data" },
             ],
           },
+          {
+            feature: true,
+            kicker: { en: "New · instant · always on", es: "Nuevo · al instante · siempre disponible" },
+            title: { en: "ERA5 hourly explorer", es: "Explorador horario de ERA5" },
+            desc: {
+              en: "Any hour from 1940 to about a week ago at full 0.25° resolution: precipitation, OLR, clouds, water vapour, IVT, CAPE, sea-level pressure with isobars, winds, gusts and temperatures. Your browser reads ERA5 straight from Google's cloud copy (ARCO-ERA5), so there's no server to wake up. Press play to watch a day unfold.",
+              es: "Cualquier hora desde 1940 hasta hace una semana a resolución completa de 0.25°: precipitación, OLR, nubes, vapor de agua, IVT, CAPE, presión a nivel del mar con isobaras, vientos, ráfagas y temperaturas. Tu navegador lee ERA5 directo de la copia en la nube de Google (ARCO-ERA5), así que no hay servidor que despertar. Dale play para ver pasar un día.",
+            },
+            img: "images/era5-hourly.jpg", w: 1600, h: 900,
+            links: [
+              { label: { en: "Open the hourly explorer", es: "Abrir el explorador horario" }, url: "era5-hourly.html" },
+            ],
+          },
         ],
         apps: [
           {
-            title: { en: "Hourly Maps", es: "Mapas por hora" },
+            title: { en: "Pressure levels, any hour (classic app)", es: "Niveles de presión, cualquier hora (app clásica)" },
             desc: {
-              en: "Pick a date (1940 to near-present) and hour (UTC) to inspect the atmosphere at that exact moment. It opens on Hurricane Otis at landfall.",
-              es: "Elige una fecha (de 1940 a casi el presente) y hora (UTC) para inspeccionar la atmósfera en ese instante. Abre con el huracán Otis tocando tierra.",
+              en: "For upper-air fields the browser can't stream (winds, geopotential, humidity, PV on 11 pressure levels), this app computes maps on demand from NCAR's archive. Slower to start, but every level is there.",
+              es: "Para los campos en altura que el navegador no puede transmitir (vientos, geopotencial, humedad, PV en 11 niveles de presión), esta app calcula mapas bajo demanda desde el archivo de NCAR. Tarda más en arrancar, pero ahí están todos los niveles.",
             },
             embedUrl: "https://era5hourlyapp-alfredocegueda.streamlit.app/?embed=true&embed_options=hide_loading_screen",
             openUrl:  "https://era5hourlyapp-alfredocegueda.streamlit.app/",

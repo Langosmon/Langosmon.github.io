@@ -139,15 +139,15 @@ evidence: {
       },
     },
     {
-      date: "2026-09-10",
+      date: "2026-08-31",
       tag: { en: "Internship", es: "Pasantía" },
       title: {
         en: "NSF NCAR internship: storms on a water world with Rosi Ríos-Berríos",
         es: "Pasantía en NSF NCAR: tormentas en un mundo de agua con Rosi Ríos-Berríos",
       },
       body: {
-        en: "Spent August–September 2026 at NCAR's Mesoscale & Microscale Meteorology Lab, tracking tropical cyclones and their seeds in Rosi's 3-km MPAS aquaplanet runs, and testing whether my ITCZ-breakdown classifier carries over to a model world. It didn't, cleanly, which taught me more about the classifier than a success would have.",
-        es: "Pasé agosto y septiembre de 2026 en el Laboratorio de Meteorología de Mesoescala y Microescala de NCAR, rastreando ciclones tropicales y sus semillas en las corridas de aquaplaneta de 3 km de Rosi con MPAS, y probando si mi clasificador de rupturas de la ZCIT funciona en un mundo modelado. No funcionó del todo, y eso me enseñó más sobre el clasificador que un éxito.",
+        en: "Spent August 2026 in Boulder at NCAR's Mesoscale & Microscale Meteorology Lab, tracking tropical cyclones and their seeds in Rosi's 3-km MPAS aquaplanet runs, and testing whether my ITCZ-breakdown classifier carries over to a model world. It didn't, cleanly, which taught me more about the classifier than a success would have.",
+        es: "Pasé agosto de 2026 en Boulder, en el Laboratorio de Meteorología de Mesoescala y Microescala de NCAR, rastreando ciclones tropicales y sus semillas en las corridas de aquaplaneta de 3 km de Rosi con MPAS, y probando si mi clasificador de rupturas de la ZCIT funciona en un mundo modelado. No funcionó del todo, y eso me enseñó más sobre el clasificador que un éxito.",
       },
       link: {
         url: "research.html#aquaplanet",
@@ -373,15 +373,6 @@ evidence: {
           es: "Enrollamiento de vórtices, 15–26 de julio de 2000: infrarrojo GridSat, los ejes de la ZCIT (naranja) y de la vaguada monzónica (verde) detectados por una red neuronal, semillas de ruptura y una franja tiempo–longitud del giro en niveles bajos. La cinta se corta en vórtices y uno se vuelve el huracán Daniel.",
         },
       },
-      media2: {
-        kind: "image",
-        src: "assets/research/itcz-plane.webp",
-        w: 1400, h: 1082,
-        caption: {
-          en: "The plane: 54 hand-classified events (orange circles: vortex roll-up; blue triangles: easterly wave) and the fitted decision line. Grey dots are 400 reference windows.",
-          es: "El plano: 54 eventos clasificados a mano (círculos naranjas: enrollamiento de vórtices; triángulos azules: onda del este) y la línea de decisión ajustada. Los puntos grises son 400 ventanas de referencia.",
-        },
-      },
       link: {
         url: "places.html#agu26",
         label: { en: "AGU26 talk details", es: "Detalles de la charla en AGU26" },
@@ -391,7 +382,7 @@ evidence: {
       num: "04",
       id: "aquaplanet",
       short: { en: "3-km aquaplanet", es: "Aquaplaneta de 3 km" },
-      status: { en: "NSF NCAR internship · Aug–Sep 2026", es: "Pasantía en NSF NCAR · ago–sep 2026" },
+      status: { en: "NSF NCAR summer internship · August 2026", es: "Pasantía de verano en NSF NCAR · agosto 2026" },
       title: {
         en: "Storms on a Water World: a 3-km Aquaplanet at NCAR",
         es: "Tormentas en un mundo de agua: un aquaplaneta de 3 km en NCAR",
@@ -452,16 +443,6 @@ evidence: {
         caption: {
           en: "Real mountains (left, 78 TCs) vs both ranges lowered (right, 28 TCs): genesis density and every storm's birthplace over six simulated seasons at 60–15 km. Glass marks the lowered terrain. Tap to enlarge.",
           es: "Montañas reales (izquierda, 78 CT) vs ambas cordilleras bajadas (derecha, 28 CT): densidad de génesis y el lugar de nacimiento de cada tormenta en seis temporadas simuladas a 60–15 km. El vidrio marca el terreno bajado. Toca para ampliar.",
-        },
-      },
-      media2: {
-        kind: "video",
-        src: "assets/research/mpas-living-planet.mp4",
-        poster: "assets/research/mpas-living-planet-poster.jpg",
-        w: 794, h: 960,
-        caption: {
-          en: "The control run as a living planet: ventilated potential intensity glowing over the oceans, the ITCZ in gold, TC tracks growing by intensity, with the 60→15 km mesh visible as texture",
-          es: "La simulación de control como planeta vivo: la intensidad potencial ventilada brilla sobre los océanos, la ZCIT en dorado, trayectorias de CT creciendo por intensidad, con la malla de 60→15 km visible como textura",
         },
       },
       link: {
@@ -823,8 +804,8 @@ evidence: {
         },
         {
           id: "ncar2026",
-          date: "2026-08-03",
-          when: { en: "Aug–Sep 2026", es: "ago–sep 2026" },
+          date: "2026-08-01",
+          when: { en: "August 2026", es: "agosto 2026" },
           tag: { en: "Internship", es: "Pasantía" },
           title: { en: "NSF NCAR internship at MMM, with Rosi Ríos-Berríos", es: "Pasantía en NSF NCAR (MMM), con Rosi Ríos-Berríos" },
           brief: {

@@ -120,7 +120,7 @@ Diagnostics app), and cards for the lab's other apps. See `EDITING.md` § 8.
 | `index.html`        | Home: Hurricane Otis IR hero, about, evidence beat, news timeline |
 | `research.html`     | Research projects + publications list |
 | `science-maps.html` | Science Maps: ERA5 Streamlit apps (click to launch) + links to the Chavas lab's apps (vPI explorer, TC Viewer…) |
-| `era5.html`         | Redirect stub → `science-maps.html` (keeps old links alive — leave it) |
+| `era5.html`         | ERA5 monthly explorer (static, instant). Code: `era5-viewer.js`, `era5-colormaps.js`; data from the `Langosmon/era5-monthly-data` repo (GitHub Pages) |
 | `cv.html`           | CV embedded PDF + download |
 | `places.html`       | World map with clickable pins, "next stop" box, list of every stop; `places.html#<id>` opens an entry |
 | `agu26/`            | AGU26 poster QR landing: `index.html` forwards to `methods-brief.pdf` (never rename this folder) |

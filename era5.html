@@ -2,15 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ERA5 Maps → Science Maps</title>
-  <!-- This page moved: era5.html → science-maps.html. Kept so old links keep working. -->
-  <meta http-equiv="refresh" content="0; url=science-maps.html" />
-  <link rel="canonical" href="https://langosmon.github.io/science-maps.html" />
-  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ERA5 monthly explorer · Jose Alfredo Ocegueda Sanchez</title>
+  <meta name="description" content="Browse 44 years of ERA5 monthly means (1979–2022) instantly: precipitation, OLR, SST, winds, shear, humidity and more, with anomalies against 1991–2020, stippled significance and wind arrows." />
+
+  <link rel="canonical" href="https://langosmon.github.io/era5.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jose Alfredo Ocegueda Sanchez" />
+  <meta property="og:title" content="ERA5 monthly explorer · Jose Alfredo Ocegueda Sanchez" />
+  <meta property="og:description" content="44 years of ERA5 monthly means, drawn instantly in your browser." />
+  <meta property="og:url" content="https://langosmon.github.io/era5.html" />
+  <meta property="og:image" content="https://langosmon.github.io/images/og-era5.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%80%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f4ed" media="(prefers-color-scheme: light)" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Where the precomputed maps live (a static GitHub Pages repo).
+       Override for testing with era5.html?data=<url> -->
+  <script>window.ERA5_DATA_BASE = "https://langosmon.github.io/era5-monthly-data/v1/";</script>
 </head>
 <body>
-  <p>The ERA5 maps now live under <a href="science-maps.html">Science Maps</a>. Redirecting…</p>
-  <script>location.replace("science-maps.html" + location.search + location.hash);</script>
+
+  <div data-nav="science" data-on-dark></div>
+
+  <section class="page-hero page-hero--compact">
+    <div class="page-hero__grid"></div>
+    <div class="wrap wrap--wide">
+      <div class="section-label" style="color:var(--on-ink-dim);">
+        <span class="num">02</span>
+        <span class="lang-en">Science Maps · ERA5</span><span class="lang-es">Mapas Científicos · ERA5</span>
+      </div>
+      <h1>
+        <span class="lang-en">ERA5, <em>instantly.</em></span>
+        <span class="lang-es">ERA5, <em>al instante.</em></span>
+      </h1>
+      <p>
+        <span class="lang-en">44 years of monthly means (1979–2022), drawn in your browser: pick a variable, a month and a year, switch to anomalies against 1991–2020, and drag, pinch or Shift-drag a box to zoom. Click anywhere for that spot's seasonal cycle.</span>
+        <span class="lang-es">44 años de medias mensuales (1979–2022), dibujadas en tu navegador: elige variable, mes y año, cambia a anomalías respecto a 1991–2020, y arrastra, pellizca o usa Shift + arrastrar para acercarte. Haz clic en cualquier punto para ver su ciclo anual.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="block era5-block">
+    <div class="wrap wrap--wide">
+      <div class="era5" id="era5-app">
+        <p class="era5-boot">
+          <span class="lang-en">Loading the explorer…</span><span class="lang-es">Cargando el explorador…</span>
+        </p>
+      </div>
+      <p class="era5-credit">
+        <span class="lang-en">Data: ERA5 monthly means (Hersbach et al. 2020, Copernicus Climate Change Service / ECMWF) from NSF NCAR's GDEX archive (dataset d633001), averaged onto a 1° grid. Anomalies and σ use 1991–2020. Stippling marks |anomaly| ≥ 1.96 σ of the year-to-year spread for that month. Precomputed files and build scripts: </span>
+        <span class="lang-es">Datos: medias mensuales de ERA5 (Hersbach et al. 2020, Servicio de Cambio Climático de Copernicus / ECMWF) del archivo GDEX de NSF NCAR (conjunto d633001), promediadas a una malla de 1°. Las anomalías y σ usan 1991–2020. El punteado marca |anomalía| ≥ 1.96 σ de la variabilidad interanual de ese mes. Archivos precalculados y scripts: </span>
+        <a href="https://github.com/Langosmon/era5-monthly-data" target="_blank" rel="noopener">github.com/Langosmon/era5-monthly-data ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <div data-tweaks></div>
+
+  <script src="data.js" defer></script>
+  <script src="world-geometry.js" defer></script>
+  <script src="era5-colormaps.js" defer></script>
+  <script src="era5-viewer.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

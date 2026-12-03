@@ -916,13 +916,13 @@ evidence: {
   // --------------------------------------------------------------------------
   scienceMaps: {
     intro: {
-      en: "Interactive maps of the atmosphere: my ERA5 reanalysis browsers, plus the much faster map tools from the Chavas lab, including the home of the ventilated potential intensity (vPI) maps.",
-      es: "Mapas interactivos de la atmósfera: mis exploradores del reanálisis ERA5, más las herramientas de mapas del laboratorio Chavas, mucho más rápidas, incluido el hogar de los mapas de intensidad potencial ventilada (vPI).",
+      en: "Interactive maps of the atmosphere: an instant ERA5 monthly explorer, an hourly ERA5 app, and the Chavas lab's map tools, including the home of the ventilated potential intensity (vPI) maps.",
+      es: "Mapas interactivos de la atmósfera: un explorador mensual de ERA5 al instante, una app de ERA5 por hora y las herramientas de mapas del laboratorio Chavas, incluido el hogar de los mapas de intensidad potencial ventilada (vPI).",
     },
     // Shown on every app's launch screen (an app can override it with its own `note`)
     launchNote: {
-      en: "The app reads ERA5 live from NCAR's Research Data Archive, so the first map can take 30–60 s, longer if the app has been asleep.",
-      es: "La app lee ERA5 en vivo del Research Data Archive de NCAR, así que el primer mapa puede tardar de 30 a 60 s, más si la app estaba dormida.",
+      en: "This app reads ERA5 live from NCAR's GDEX archive, so the first map can take 30–60 s, longer if the app has been asleep.",
+      es: "Esta app lee ERA5 en vivo del archivo GDEX de NCAR, así que el primer mapa puede tardar de 30 a 60 s, más si la app estaba dormida.",
     },
     sections: [
       {
@@ -930,25 +930,31 @@ evidence: {
         label: { en: "My apps", es: "Mis apps" },
         title: { en: "ERA5, *any month or hour.*", es: "ERA5, *cualquier mes u hora.*" },
         desc: {
-          en: "Browse the ERA5 reanalysis: surface fields (SST, CAPE, MSLP, 10-m winds, 2-m temperature) and pressure levels (PV, geopotential, winds, humidity, vorticity). Draw a box on any map to rescale the colour bar to that region.",
-          es: "Explora el reanálisis ERA5: campos de superficie (SST, CAPE, MSLP, vientos a 10 m, temperatura a 2 m) y niveles de presión (PV, geopotencial, vientos, humedad, vorticidad). Dibuja un recuadro en cualquier mapa para reescalar la barra de color a esa región.",
+          en: "The monthly explorer is precomputed and opens instantly. The hourly app still computes on demand from NCAR's archive, so it starts slower.",
+          es: "El explorador mensual está precalculado y abre al instante. La app por hora todavía calcula bajo demanda desde el archivo de NCAR, así que tarda más en arrancar.",
         },
-        apps: [
+        links: [
           {
-            title: { en: "Monthly Means + Anomalies", es: "Medias Mensuales + Anomalías" },
+            feature: true,
+            kicker: { en: "New · instant", es: "Nuevo · al instante" },
+            title: { en: "ERA5 monthly explorer", es: "Explorador mensual de ERA5" },
             desc: {
-              en: "Pick any year (1980–2022), month, and variable. Toggle anomaly to see departure from the 1980–2010 climatology. Focus the colour-bar on a preset region or a box you draw.",
-              es: "Elige cualquier año (1980–2022), mes y variable. Activa anomalía para ver la desviación de la climatología 1980–2010. Enfoca la barra de color en una región predefinida o en un recuadro que dibujes.",
+              en: "21 variables (precipitation, OLR, SST, winds at three levels, 850–200 hPa shear, mid-level humidity, ω, vorticity…) for every month of 1979–2022. Anomalies against 1991–2020 with significance stippling, wind arrows, region zoom, and a seasonal-cycle chart for any point you click.",
+              es: "21 variables (precipitación, OLR, SST, vientos en tres niveles, cizalladura 850–200 hPa, humedad en niveles medios, ω, vorticidad…) para cada mes de 1979–2022. Anomalías respecto a 1991–2020 con punteado de significancia, flechas de viento, zoom por región y una gráfica del ciclo anual en cualquier punto que toques.",
             },
-            embedUrl: "https://era5app-alfredocegueda.streamlit.app/?embed=true&embed_options=hide_loading_screen",
-            openUrl:  "https://era5app-alfredocegueda.streamlit.app/",
-            repo:     "https://github.com/Langosmon/ERA5_streamlit",
+            img: "images/era5-explorer.jpg", w: 1600, h: 900,
+            links: [
+              { label: { en: "Open the explorer", es: "Abrir el explorador" }, url: "era5.html" },
+              { label: { en: "Data & build scripts", es: "Datos y scripts" }, url: "https://github.com/Langosmon/era5-monthly-data" },
+            ],
           },
+        ],
+        apps: [
           {
             title: { en: "Hourly Maps", es: "Mapas por hora" },
             desc: {
-              en: "Pick a date (1940 to near-present) and hour (UTC) to inspect the atmosphere at that exact moment. It opens on Hurricane Otis at landfall. Same variable catalogue and region tools as the monthly app.",
-              es: "Elige una fecha (de 1940 a casi el presente) y hora (UTC) para inspeccionar la atmósfera en ese instante. Abre con el huracán Otis tocando tierra. Mismo catálogo de variables y herramientas de región que la app mensual.",
+              en: "Pick a date (1940 to near-present) and hour (UTC) to inspect the atmosphere at that exact moment. It opens on Hurricane Otis at landfall.",
+              es: "Elige una fecha (de 1940 a casi el presente) y hora (UTC) para inspeccionar la atmósfera en ese instante. Abre con el huracán Otis tocando tierra.",
             },
             embedUrl: "https://era5hourlyapp-alfredocegueda.streamlit.app/?embed=true&embed_options=hide_loading_screen",
             openUrl:  "https://era5hourlyapp-alfredocegueda.streamlit.app/",

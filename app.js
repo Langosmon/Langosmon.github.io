@@ -620,6 +620,8 @@
     if (c.kicker) kids.push(smText(el("span", { class: "lab-card__kicker" }), () => t(c.kicker, LANG)));
     kids.push(smText(el("span", { class: "lab-card__title" }), () => t(c.title, LANG)));
     kids.push(smText(el("p", { class: "lab-card__desc" }), () => t(c.desc, LANG), true));
+    if (c.img) kids.splice(kids.length - 1, 0, el("a", { href: c.url || (c.links && c.links[0].url), class: "bare" },
+      el("img", { class: "lab-card__img", src: c.img, alt: "", loading: "lazy", width: c.w || null, height: c.h || null })));
     const cls = "lab-card" + (c.feature ? " lab-card--feature" : "");
     if (c.links && c.links.length) {
       // a card with several links is a <div>, not one big <a> (no nested anchors)
@@ -644,10 +646,11 @@
       const label = smText(el("div", { class: "section-label" }), () => "· " + t(sec.label, LANG));
       const h2 = smText(el("h2", { class: "display" }), () => t(sec.title, LANG), true);
       const desc = smText(el("p", { class: "sm-group__desc" }), () => t(sec.desc, LANG), true);
-      const body = sec.apps
-        ? el("div", {}, sec.apps.map((a, i) => smAppBlock(a, i)))
-        : el("div", { class: "lab-links reveal" }, (sec.links || []).map(smLinkCard));
-      slot.append(el("section", { class: "sm-section", id: sec.key || "s" + si }, [label, h2, desc, body]));
+      // a section may hold link cards, embedded apps, or both (cards first)
+      const body = [];
+      if (sec.links && sec.links.length) body.push(el("div", { class: "lab-links reveal" }, sec.links.map(smLinkCard)));
+      if (sec.apps && sec.apps.length) body.push(el("div", { class: sec.links ? "sm-apps-after" : null }, sec.apps.map((a, i) => smAppBlock(a, i))));
+      slot.append(el("section", { class: "sm-section", id: sec.key || "s" + si }, [label, h2, desc, ...body]));
     });
     slot.dataset.built = "1";
   };

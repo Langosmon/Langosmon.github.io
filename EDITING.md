@@ -367,6 +367,15 @@ stays instant, and a sleeping Streamlit server is only woken on purpose. If you
 re-deploy an app with a new URL, update its `embedUrl` and `openUrl` (keep
 `?embed=true&embed_options=hide_loading_screen` on `embedUrl`).
 
+## 8b. The ERA5 monthly explorer (`era5.html`)
+
+The explorer draws precomputed files from a separate repository,
+`Langosmon/era5-monthly-data` (served at `https://langosmon.github.io/era5-monthly-data/`).
+Nothing in this repo needs editing to update the maps: rebuild the data there
+(its README explains the 5-minute Casper job) and push. To point the page at a
+different data location, change `window.ERA5_DATA_BASE` in `era5.html`; to test
+a local copy, open `era5.html?data=http://127.0.0.1:8766/v1/`.
+
 ## 9. Update your CV
 
 Replace `files/cv.pdf`. A CV exported from Word can be ~8 MB because Word embeds

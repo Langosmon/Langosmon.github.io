@@ -1519,6 +1519,10 @@ section.block.era5-block { padding-top: clamp(24px, 3.5vw, 44px); padding-bottom
                 padding-top: 18px; border-top: 1px solid var(--bg-3); }
 }
 @media (max-width: 640px) {
+  .page-hero--compact { padding-top: calc(var(--nav-h) + var(--safe-t) + 26px); padding-bottom: 24px; }
+  .page-hero--compact p { font-size: 15px; line-height: 1.5; }
+  .era5__zoom { top: 8px; right: 8px; bottom: auto; }       /* clear of the floating ⚙ button */
+  .era5__zoom button { width: 30px; height: 30px; font-size: 15px; }
   .era5__side { grid-template-columns: 1fr; }
   .era5-months { grid-template-columns: repeat(6, 1fr); }
   .era5-select--small { flex: 1 1 100%; }

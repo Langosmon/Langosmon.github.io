@@ -28,6 +28,9 @@ things:
 | Attach a PDF/video to a place pin             | `data.js` + drop file   | `places:` `materials:`      |
 | Navigation menu items (top bar)               | `data.js`               | `nav:` array                |
 | Footer "always up to talk…" line              | `data.js`               | `footer:` → `cta:`          |
+| "Next up" chip under the home hero            | `data.js`               | `announcement:`             |
+| The science animation on the home page        | `data.js`               | `evidence:`                 |
+| The AGU26 QR-code landing (keep the folder!)  | `agu26/index.html`      | the two URLs in it          |
 
 If a string has both English and Spanish (a `{ en: "...", es: "..." }`
 object), **edit both** so the language toggle keeps working. The site doesn't
@@ -64,10 +67,6 @@ git push
 GitHub Pages takes 1–2 minutes to rebuild after the push. Visit
 <https://langosmon.github.io> to see it live.
 
-> **Note**: this folder isn't yet a git repository. The first time you push,
-> you'll either copy these files into the existing `Langosmon.github.io`
-> folder, OR initialize this folder as a new git repo and replace the live
-> one. Ask Claude when you're ready to go live.
 
 ---
 
@@ -130,26 +129,38 @@ To add a new entry, copy this block **right after the opening `news: [`**:
 
 ## 2. Add a research project
 
-Search for `research:` in `data.js`. Copy this block:
+Search for `research:` in `data.js`. Copy this block (only `num`, `title`,
+`tags` and `body` are required; everything else is optional):
 
 ```js
   {
-    num: "04",                            // next number after the last project
+    num: "08",                            // next number after the last project
+    id: "my-project",                     // link to it with research.html#my-project
+    short: { en: "My project", es: "Mi proyecto" },        // label in the jump index at the top
+    status: { en: "Published · GRL 2027", es: "Publicado · GRL 2027" },  // line above the title
     title: {
       en: "New project title",
       es: "Nuevo título del proyecto",
     },
     tags: ["TC", "Monsoon", "ENP"],       // free-form chips shown below the title
     body: {
-      en: "Two or three sentences about the project. Inline *italic* and [links](https://example.com) work.",
-      es: "Dos o tres oraciones sobre el proyecto. *Cursivas* y [enlaces](https://example.com) funcionan.",
+      en: "Two or three sentences. Inline *italic* and [links](https://example.com) work.",
+      es: "Dos o tres oraciones. *Cursivas* y [enlaces](https://example.com) funcionan.",
     },
-    caption: {                            // what shows in the placeholder image card
-      en: "Composite / figure caption",
-      es: "Composición / pie de figura",
-    },
+    stats: [                              // 3 or 4 key numbers (big number + short label)
+      { num: "2.6×", label: { en: "more likely to develop", es: "más probable que se desarrollen" } },
+    ],
+    body2: { en: "A second paragraph after the numbers.", es: "Un segundo párrafo." },
+    media:  { kind: "image", src: "assets/research/fig.webp", w: 1500, h: 1000,
+              caption: { en: "...", es: "..." } },          // or kind: "video" + poster
+    media2: { ... },                      // optional second figure under the first
+    link: { url: "https://doi.org/...", label: { en: "Read the paper", es: "Leer el artículo" } },
   },
 ```
+
+`w` and `h` are the file's pixel size; they let the page reserve the right
+space before the picture arrives (no jumping). Get them on a Mac with
+`sips -g pixelWidth -g pixelHeight file.webp`. Images open full size when tapped.
 
 ## 3. Add a publication
 
@@ -199,6 +210,33 @@ together in the popup when you click the pin).
     ],
   },
 ```
+
+### Extra fields for a place entry
+
+```js
+        {
+          id: "agu26",                    // places.html#agu26 opens this entry directly
+          date: "2026-12-07",
+          until: "2026-12-11",            // until this day: "Next stop" box + highlighted pin
+          when: { en: "7–11 Dec 2026", es: "7–11 dic 2026" },   // shown instead of "DEC 2026"
+          schedule: [                     // talk / poster slots
+            { label: { en: "Talk", es: "Charla" },
+              when:  { en: "Tue 8 Dec · 15:25", es: "mar 8 dic · 15:25" },
+              where: { en: "Room 3001 · A23H-08", es: "Sala 3001 · A23H-08" } },
+          ],
+          openMaterials: true,            // materials start expanded
+          materials: [
+            { kind: "pdf", src: "assets/places/poster.pdf", preview: "assets/places/poster.webp",
+              label: { en: "Poster", es: "Póster" } },
+            { kind: "qr", src: "assets/places/agu26-qr.svg", href: "https://langosmon.github.io/agu26/",
+              label: { en: "QR code", es: "Código QR" }, note: { en: "Scan to…", es: "Escanea para…" } },
+          ],
+        },
+```
+
+For a PDF, always add a `preview` image: phones can't show PDFs inside a
+page, and the preview loads instantly. Make one with:
+`pdftoppm -f 1 -l 1 -scale-to 1500 -png poster.pdf tmp && cwebp -q 80 tmp-1.png -o poster.webp`
 
 ### Finding lat/lon for a city
 
@@ -258,10 +296,11 @@ The website should load fast, so:
 
 | `kind`    | What it does                                            |
 |-----------|---------------------------------------------------------|
-| `"pdf"`   | Embeds the PDF in an iframe inside the popup            |
+| `"pdf"`   | Shows the `preview` image + Open / Download links (desktop without a preview: embedded) |
 | `"video"` | Plays an MP4/WebM with HTML5 video controls             |
 | `"image"` | Shows an image / animated GIF                           |
 | `"link"`  | Just a link out to a URL (no embed)                     |
+| `"qr"`    | Shows a QR image (`src`) and the URL it opens (`href`)  |
 
 ## 6. Change your portrait
 
@@ -299,44 +338,55 @@ Claude if you want a new page.
 
 ## 8. Change Science Maps apps
 
-The Science Maps page (`science-maps.html`) shows two in-page tabs — "TC
-Diagnostics" and "ERA5 Reanalysis". Each tab is a `groups:` entry in
-`data.js`, and each group holds one or more `apps:`:
+`science-maps.html` reads `scienceMaps.sections` in `data.js`. Each section
+holds **either** `apps` (your Streamlit apps) **or** `links` (cards pointing to
+other sites, like Dan's vPI explorer):
 
 ```js
 scienceMaps: {
-  ...
-  groups: [
-    {
-      key: "tcdiag",
-      label: { en: "TC Diagnostics", es: "Diagnósticos de CT" },
-      desc: { en: "...", es: "..." },      // paragraph shown above the group's apps
+  launchNote: { en: "...", es: "..." },   // text on every app's "Launch" card
+  sections: [
+    { key: "era5", label: {...}, title: {...}, desc: {...},
       apps: [
-        {
-          title: { en: "vPI · PI · Ventilation · GPIv", ... },
-          desc: { en: "...", es: "..." },
-          pending: true,                   // ← "coming online" card instead of the app
+        { title: {...}, desc: {...},
           embedUrl: "https://YOUR-URL.streamlit.app/?embed=true&embed_options=hide_loading_screen",
           openUrl:  "https://YOUR-URL.streamlit.app/",
-          repo:     "https://github.com/Langosmon/TCdiag_streamlit",
-        },
-      ],
-    },
-    { key: "era5", ... },                  // the two ERA5 apps live here
+          repo:     "https://github.com/Langosmon/..." },
+      ] },
+    { key: "lab", label: {...}, title: {...}, desc: {...},
+      links: [
+        { kicker: {...}, title: {...}, desc: {...}, url: "https://tcviewer.org" },
+        { feature: true, ..., links: [ { label: {...}, url: "..." } ] },   // full-width card with several links
+      ] },
   ],
 },
 ```
 
-**If you re-deploy a Streamlit app with a new URL**, update that app's
-`embedUrl` and `openUrl` (keep the `?embed=true&embed_options=hide_loading_screen`
-part on `embedUrl`).
+Apps are **not** loaded until a visitor clicks "Launch the app here". The page
+stays instant, and a sleeping Streamlit server is only woken on purpose. If you
+re-deploy an app with a new URL, update its `embedUrl` and `openUrl` (keep
+`?embed=true&embed_options=hide_loading_screen` on `embedUrl`).
 
-**When the TC Diagnostics app goes live**: it currently has `pending: true`,
-which renders a "Coming online" card instead of embedding the app. Once the
-Streamlit app is deployed, change it to `pending: false` (or delete the
-`pending:` line entirely) and the embedded app appears in its place.
+## 9. Update your CV
 
----
+Replace `files/cv.pdf`. A CV exported from Word can be ~8 MB because Word embeds
+whole fonts; shrink it (identical pages, ~70 KB) before pushing:
+
+```
+python3 -m pip install pikepdf fonttools      # once
+python3 tools/shrink_pdf.py files/cv.pdf
+```
+
+The same tool works on posters exported from PowerPoint/Keynote/Illustrator.
+
+## 10. The AGU26 QR code
+
+The poster's QR code opens `https://langosmon.github.io/agu26/`. That page
+(`agu26/index.html`) forwards to `agu26/methods-brief.pdf`. To update the brief,
+replace that PDF (same name). To send the QR somewhere else, edit the two URLs
+inside `agu26/index.html`. **Don't rename or delete the `agu26` folder**, or
+every printed QR code breaks. Print-quality QR files:
+`assets/places/agu26-qr.svg` (vector) and `assets/places/agu26-qr-print.png` (2400 px).
 
 ## Common mistakes (and how to fix them)
 
@@ -387,7 +437,9 @@ These need code changes — ask Claude:
 - Adding new types of content (e.g., a "Teaching" or "Talks" section)
 - The structure of pages
 - The map's appearance (zoom default, pin style)
-- The IR satellite hero video — to swap, replace `assets/otis/otis-landfall-480p.webm` + `otis-landfall-240p.webm` + `otis-landfall-poster.png` with new files using the same names.
+- The IR satellite hero video. To swap it, replace `assets/otis/otis-landfall-480p.webm` (desktop),
+  `otis-landfall-480p.mp4` (desktop fallback), `otis-landfall-mobile.mp4` (a portrait crop for phones)
+  and `otis-landfall-poster.jpg`, keeping the same names.
 
 ---
 
@@ -441,3 +493,16 @@ swap `media.src` to feature a different animation.
 - `assets/research/` — project animations + posters + figures
 - `assets/places/`   — conference posters (PDF), talk videos
 - `images/`          — portrait, news media
+
+## New in this version (2026-12)
+
+- **Phones:** fixed the strip that covered the top of the menu bar on iPhone;
+  safe-area support (notch, home bar); a real drop-down menu; readable captions;
+  a taller, zoomed, pinch-able places map plus a list of every stop under it.
+- **Speed:** CV 8 MB → 70 KB; posters show light previews instead of whole PDFs;
+  Science Maps apps load only when launched; the phone hero video is a sharper
+  portrait crop.
+- **New fields:** `announcement`, research `id/short/status/stats/body2`,
+  places `id/until/when/schedule/openMaterials`, materials `preview` and `kind: "qr"`,
+  `scienceMaps.sections`. See the sections above.
+- **Sharing:** every page has a link preview (`images/og-card.jpg`), plus `sitemap.xml` and `robots.txt`.

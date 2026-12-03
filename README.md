@@ -108,12 +108,10 @@ For pin coordinates, look up `lat, lon` on Google Maps (right-click → "What's 
 
 ### Science Maps apps
 
-The Science Maps page reads `scienceMaps:` in `data.js` — two `groups:`
-("TC Diagnostics" and "ERA5 Reanalysis"), each with its own `apps:` array of
-embedded Streamlit apps. An app with `pending: true` renders a "coming
-online" card instead of an iframe; once the app is deployed on Streamlit
-Cloud, flip it to `pending: false` (or delete the line) to embed it. See
-`EDITING.md` § "Change Science Maps apps" for the full block.
+The Science Maps page reads `scienceMaps.sections` in `data.js`: the two ERA5
+Streamlit apps (embedded only when a visitor clicks "Launch"), a card for Dan
+Chavas's vPI/PI/ventilation/GPIv explorer (which replaced our own TC
+Diagnostics app), and cards for the lab's other apps. See `EDITING.md` § 8.
 
 ## File map
 
@@ -121,16 +119,20 @@ Cloud, flip it to `pending: false` (or delete the line) to embed it. See
 |---|---|
 | `index.html`        | Home: Hurricane Otis IR hero, about, evidence beat, news timeline |
 | `research.html`     | Research projects + publications list |
-| `science-maps.html` | Science Maps: two in-page tabs — TC Diagnostics (vPI/PI/ventilation/GPIv) + ERA5 reanalysis Streamlit apps |
+| `science-maps.html` | Science Maps: ERA5 Streamlit apps (click to launch) + links to the Chavas lab's apps (vPI explorer, TC Viewer…) |
 | `era5.html`         | Redirect stub → `science-maps.html` (keeps old links alive — leave it) |
 | `cv.html`           | CV embedded PDF + download |
-| `places.html`       | World map with clickable pins |
+| `places.html`       | World map with clickable pins, "next stop" box, list of every stop; `places.html#<id>` opens an entry |
+| `agu26/`            | AGU26 poster QR landing: `index.html` forwards to `methods-brief.pdf` (never rename this folder) |
+| `tools/shrink_pdf.py` | Shrinks Word/PowerPoint PDFs with bloated fonts (CV: 8 MB → 70 KB) |
+| `images/og-card.jpg` | Link-preview image used when the site is shared |
 | `data.js`           | **All content lives here** (edit this) |
 | `styles.css`        | Editorial design system + light/dark themes |
 | `app.js`            | Vanilla templating, theme/lang toggles, scroll reveals, tweaks panel |
 | `world-geometry.js` | Simplified continent outlines for the places map |
 | `places-map.js`     | SVG world map + pin popups |
-| `assets/places/`    | Drop PDFs / MP4s here for places-page materials |
+| `assets/places/`    | Posters (PDF + `.webp` preview), talk videos, the AGU26 QR code |
+| `assets/research/`  | Research figures (`.webp`) and animations (`.mp4` + poster `.jpg`) |
 | `files/cv.pdf`      | Your CV (replace this file to update) |
 
 ## Themes and languages
@@ -144,7 +146,7 @@ Cloud, flip it to `pending: false` (or delete the line) to embed it. See
 
 ## Deploy
 
-This repo is `Langosmon.github.io` — pushing to `main` deploys automatically to
+This repo is `Langosmon.github.io`. Pushing to `master` deploys automatically to
 https://Langosmon.github.io.
 
 To publish a change:

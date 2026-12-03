@@ -63,15 +63,21 @@
   };
 
   // A muted looping clip that only downloads + plays while on screen.
-  const inlineVideo = (src, poster, cls) => {
+  // w/h (pixel size of the file) reserve the right box before anything loads,
+  // so the page doesn't jump when the poster arrives.
+  const inlineVideo = (src, poster, cls, w, h, label) => {
     const v = el("video", {
       class: cls || "", poster: poster || null,
       muted: "", loop: "", playsinline: "", preload: "none",
+      width: w || null, height: h || null,
+      "aria-label": label || null,
       "data-src": src, "data-inview": "",
     });
     v.muted = true; // attribute alone isn't enough in some browsers
     return v;
   };
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // --- LANGUAGE ----------------------------------------------------------
   const getLang = () => localStorage.getItem("lang") || (navigator.language || "en").slice(0, 2);
@@ -140,6 +146,28 @@
   const SUN_SVG  = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M12.8 3.2l-1.3 1.3M4.5 11.5l-1.3 1.3"/></svg>';
   const MOON_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M13.2 9.8A5.8 5.8 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg>';
 
+  const BURGER_SVG = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
+  const CLOSE_SVG  = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
+
+  const setMenuOpen = (open) => {
+    const nav = $(".nav");
+    if (!nav) return;
+    nav.classList.toggle("menu-open", open);
+    const b = $(".nav__burger", nav);
+    if (b) {
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.innerHTML = open ? CLOSE_SVG : BURGER_SVG;
+    }
+  };
+  // Close the phone menu on Escape or on any tap outside the bar (wired once)
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenuOpen(false); });
+  document.addEventListener("click", e => {
+    const nav = $(".nav.menu-open");
+    // composedPath(): the burger swaps its icon on click, which detaches the
+    // original target, so nav.contains(e.target) alone would misfire.
+    if (nav && !e.composedPath().includes(nav)) setMenuOpen(false);
+  });
+
   const renderNav = () => {
     const slot = $("[data-nav]");
     if (!slot) return;
@@ -148,38 +176,46 @@
     const theme = currentTheme();
 
     slot.innerHTML = "";
-    const nav = el("nav", { class: "nav" + (onDark ? " on-dark" : "") }, [
+    const nav = el("nav", { class: "nav" + (onDark ? " on-dark" : ""), "aria-label": LANG === "es" ? "Principal" : "Main" }, [
+      el("a", { class: "skip-link", href: "#content" }, LANG === "es" ? "Saltar al contenido" : "Skip to content"),
       el("button", {
         class: "nav__burger",
-        "aria-label": "menu",
-        onclick: () => slot.querySelector(".nav").classList.toggle("menu-open"),
-      }, [
-        // simple burger svg
-        el("span", { html: '<svg viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>' }),
-      ]),
+        type: "button",
+        "aria-label": LANG === "es" ? "Menú" : "Menu",
+        "aria-expanded": "false",
+        "aria-controls": "nav-links",
+        html: BURGER_SVG,
+        onclick: () => setMenuOpen(!slot.querySelector(".nav").classList.contains("menu-open")),
+      }),
       el("div", { class: "nav__brand" }, [
         el("a", { href: "index.html", class: "bare" }, D.profile.short),
         el("span", { class: "mono" }, "EAPS · Purdue"),
       ]),
-      el("ul", { class: "nav__links" },
+      el("ul", { class: "nav__links", id: "nav-links" },
         D.nav.map(item => el("li", {}, [
           el("a", {
             href: item.href,
             class: item.key === activeKey ? "active" : "",
+            "aria-current": item.key === activeKey ? "page" : null,
+            onclick: () => setMenuOpen(false),
           }, t(item.label, LANG)),
         ]))
       ),
       el("div", { class: "nav__tools" }, [
         el("button", {
           class: "nav__btn",
-          title: "Toggle theme",
-          "aria-label": "Toggle theme",
+          type: "button",
+          title: LANG === "es" ? "Cambiar tema" : "Toggle theme",
+          "aria-label": LANG === "es" ? "Cambiar tema claro u oscuro" : "Toggle light or dark theme",
           html: theme === "dark" ? SUN_SVG : MOON_SVG,
           onclick: toggleTheme,
         }),
         el("button", {
           class: "nav__btn",
-          title: "Toggle language",
+          type: "button",
+          lang: LANG === "en" ? "es" : "en",
+          title: LANG === "en" ? "Ver en español" : "View in English",
+          "aria-label": LANG === "en" ? "Ver en español" : "View in English",
           onclick: () => setLang(LANG === "en" ? "es" : "en"),
         }, LANG === "en" ? "ES" : "EN"),
       ]),
@@ -287,7 +323,7 @@
       el("div", { class: "section-label" }, "· " + t(ev.label, LANG)),
       el("div", { class: "evidence reveal" }, [
         el("div", { class: "evidence__media" }, [
-          inlineVideo(ev.media.src, ev.media.poster, "evidence__video"),
+          inlineVideo(ev.media.src, ev.media.poster, "evidence__video", ev.media.w, ev.media.h, t(ev.media.caption, LANG)),
           el("div", { class: "evidence__caption mono" }, t(ev.media.caption, LANG)),
         ]),
         el("div", { class: "evidence__text" }, [
@@ -331,8 +367,10 @@
         );
       }
       if (n.link) {
-        body.append(el("a", { class: "t-entry__link", href: n.link.url, target: "_blank", rel: "noopener" },
-          `${t(n.link.label, LANG)} ↗`));
+        // external links open in a new tab (↗); links within the site stay put (→)
+        const ext = /^https?:/.test(n.link.url) || /\.pdf($|#)/i.test(n.link.url);
+        body.append(el("a", { class: "t-entry__link", href: n.link.url, target: ext ? "_blank" : null, rel: ext ? "noopener" : null },
+          `${t(n.link.label, LANG)} ${ext ? "↗" : "→"}`));
       }
 
       rail.append(dateEl, body);
@@ -380,20 +418,37 @@
       ]),
       sub,
     );
+
+    // Optional time-boxed "next up" chip (data.js → announcement). It hides
+    // itself the day after `until`, so it never goes stale on the live site.
+    const A = D.announcement;
+    if (A && (!A.until || new Date() <= new Date(A.until + "T23:59:59"))) {
+      slot.append(el("a", { class: "hero__next", href: A.href }, [
+        el("b", {}, t(A.kicker, LANG)),
+        t(A.text, LANG),
+        " →",
+      ]));
+    }
   };
 
   // --- RESEARCH PAGE -----------------------------------------------------
   const buildProjectMedia = (m) => {
     if (!m || !m.src) return null;
     const wrap = el("figure", { class: "project__fig" });
+    const cap = t(m.caption, LANG);
     if (m.kind === "video") {
-      wrap.append(inlineVideo(m.src, m.poster, "project__video"));
+      wrap.append(inlineVideo(m.src, m.poster, "project__video", m.w, m.h, cap));
     } else {
-      wrap.append(el("img", {
-        src: m.src, alt: t(m.caption, LANG) || "", loading: "lazy", decoding: "async",
-      }));
+      const img = el("img", {
+        src: m.src, alt: t(m.alt, LANG) || cap || "", loading: "lazy", decoding: "async",
+        width: m.w || null, height: m.h || null,
+      });
+      // Static figures open full-size in a new tab (tap-to-zoom on phones)
+      wrap.append(m.zoom === false ? img
+        : el("a", { href: m.src, target: "_blank", rel: "noopener", class: "bare",
+                    title: LANG === "es" ? "Abrir en tamaño completo" : "Open full size" }, img));
     }
-    if (m.caption) wrap.append(el("figcaption", { class: "mono" }, t(m.caption, LANG)));
+    if (m.caption) wrap.append(el("figcaption", {}, cap));
     return wrap;
   };
 
@@ -402,28 +457,50 @@
     if (!slot) return;
     slot.innerHTML = "";
 
+    // Jump index: one chip per project, so visitors (and phones) can skip ahead
+    const index = el("nav", { class: "proj-index", "aria-label": LANG === "es" ? "Proyectos" : "Projects" },
+      D.research.map(p => el("a", { href: "#" + (p.id || "p" + p.num) }, [
+        el("span", { class: "num" }, p.num),
+        t(p.short || p.title, LANG),
+      ])));
+
     const grid = el("div", { class: "projects" });
     D.research.forEach(p => {
       const desc = el("p", { class: "project__desc" });
       desc.append(renderInlineMd(t(p.body, LANG)));
 
       const main = el("div", { class: "project__main" }, [
+        p.status ? el("div", { class: "project__status" }, t(p.status, LANG)) : null,
         el("h3", {}, t(p.title, LANG)),
         el("div", { class: "project__tags" },
           p.tags.map(tg => el("span", { class: "project__tag" }, tg))),
         desc,
       ]);
+      if (p.stats && p.stats.length) {
+        main.append(el("div", { class: `project__stats project__stats--n${Math.min(p.stats.length, 4)}` }, p.stats.map(st =>
+          el("div", { class: "stat" }, [
+            el("div", { class: "stat__num" }, t(st.num, LANG)),
+            el("div", { class: "stat__label" }, t(st.label, LANG)),
+          ]))));
+      }
+      if (p.body2) {
+        const d2 = el("p", { class: "project__desc" });
+        d2.append(renderInlineMd(t(p.body2, LANG)));
+        main.append(d2);
+      }
       if (p.quote) {
         main.append(el("blockquote", { class: "project__quote" }, [
           el("p", {}, t(p.quote.text, LANG)),
           p.quote.cite ? el("cite", { class: "mono" }, p.quote.cite) : null,
         ]));
       }
-      if (p.link) {
+      (p.links || (p.link ? [p.link] : [])).forEach(lk => {
+        const ext = /^https?:/.test(lk.url) || /\.pdf($|#)/i.test(lk.url);
         main.append(el("a", {
-          class: "t-entry__link", href: p.link.url, target: "_blank", rel: "noopener",
-        }, `${t(p.link.label, LANG)} ↗`));
-      }
+          class: "t-entry__link", href: lk.url, target: ext ? "_blank" : null, rel: ext ? "noopener" : null,
+          style: "margin-right:18px;",
+        }, `${t(lk.label, LANG)} ${ext ? "↗" : "→"}`));
+      });
 
       const mediaCol = el("div", { class: "project__media" });
       const fig1 = buildProjectMedia(p.media);
@@ -431,15 +508,16 @@
       if (fig1) mediaCol.append(fig1);
       if (fig2) mediaCol.append(fig2);
 
+      const cls = "project reveal" + (fig1 ? "" : " project--textonly") + (p.layout === "wide" ? " project--wide" : "");
       grid.append(
-        el("article", { class: "project reveal" + (fig1 ? "" : " project--textonly") }, [
-          el("div", { class: "project__num" }, p.num),
+        el("article", { class: cls, id: p.id || "p" + p.num }, [
+          el("div", { class: "project__num", "aria-hidden": "true" }, p.num),
           main,
           fig1 ? mediaCol : null,
         ])
       );
     });
-    slot.append(grid);
+    slot.append(index, grid);
   };
 
   const renderPublications = () => {
@@ -457,7 +535,7 @@
         const main = el("div", { class: "pub__main" }, [
           t(p.title, LANG),
           " ",
-          el("span", { class: "pub-venue" }, p.venue),
+          el("span", { class: "pub-venue" }, t(p.venue, LANG)),
           ".",
           el("span", { class: "pub-authors" }, p.authors + (p.doi ? ` · doi: ${p.doi}` : "")),
         ]);
@@ -468,170 +546,117 @@
           p.url
             ? el("a", { class: "pub__link", href: p.url, target: "_blank", rel: "noopener" },
                 (LANG === "es" ? "Leer" : "Read") + " ↗")
-            : null,
+            : (p.note ? el("span", { class: "pub__tag", style: "align-self:center;" }, t(p.note, LANG)) : null),
         ]);
       })),
     );
   };
 
   // --- SCIENCE MAPS PAGE ---------------------------------------------------
-  // Two in-page tab groups (TC Diagnostics / ERA5 Reanalysis), one full-width
-  // embed block per app. Everything is built ONCE: a language toggle only
-  // retouches the text, and switching tabs hides/shows panels via [hidden]
-  // (re-inserting an iframe would reload the Streamlit app and wipe the
-  // visitor's session). The embed URL carries the site's current theme; a
-  // theme toggle reloads the embeds so they match (explicit user action,
-  // worth the refresh). Apps flagged `pending: true` render a "coming
-  // online" card instead of an iframe.
+  // Sections from data.js → scienceMaps.sections. A section holds either
+  // `apps` (Streamlit apps, embedded ONLY when the visitor clicks "Launch":
+  // the page loads instantly and a sleeping server is only woken on purpose)
+  // or `links` (cards pointing to other sites, e.g. Dan's vPI explorer).
+  // Built ONCE: a language toggle only retouches text (re-inserting an iframe
+  // would reload the app and wipe the visitor's session). A theme toggle
+  // reloads launched embeds so they match (explicit user action).
   const smEmbedSrc = (a) =>
-    a.embedUrl + "&embed_options=" + (currentTheme() === "dark" ? "dark_theme" : "light_theme");
+    a.embedUrl + (a.embedUrl.includes("?") ? "&" : "?") + "embed_options=" +
+    (currentTheme() === "dark" ? "dark_theme" : "light_theme");
+  const SM_TEXT = [];            // [node, () => content, isMarkdown] to refresh on language change
+  const smText = (node, fn, md) => { SM_TEXT.push([node, fn, md]); if (md) node.append(renderInlineMd(fn())); else node.textContent = fn(); return node; };
+  const smRefresh = () => SM_TEXT.forEach(([node, fn, md]) => {
+    if (md) { node.innerHTML = ""; node.append(renderInlineMd(fn())); }
+    else node.textContent = fn();
+  });
+  const GLOBE_SVG = '<svg class="sm-launch__globe" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="32" cy="32" r="26"/><ellipse cx="32" cy="32" rx="11" ry="26"/><path d="M6 32h52M10 19h44M10 45h44"/></svg>';
+  const bareHost = (u) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-  const SM_TAB_KEY = "sm-tab";
-  const smOpenLabel = () => (LANG === "es" ? "Abrir en pestaña nueva" : "Open in new tab") + " ↗";
-  const smPendingLine = () => LANG === "es"
-    ? "Próximamente: el archivo 1980–2022 se está calculando."
-    : "Coming online: the 1980–2022 archive is being computed.";
+  const smAppBlock = (a, i) => {
+    const frame = el("div", { class: "era5-embed__frame" });
+    const launch = () => {
+      frame.innerHTML = "";
+      frame.append(el("iframe", {
+        src: smEmbedSrc(a),
+        title: t(a.title, LANG),
+        allow: "fullscreen",
+        referrerpolicy: "no-referrer-when-downgrade",
+      }));
+      frame.dataset.launched = "1";
+    };
+    const btn = smText(el("button", { class: "btn", type: "button", onclick: launch }),
+      () => (LANG === "es" ? "Abrir la app aquí" : "Launch the app here") + " ▸");
+    const note = smText(el("p", { class: "sm-launch__note" }), () => t(a.note || D.scienceMaps.launchNote, LANG));
+    frame.append(el("div", { class: "sm-launch" }, [el("span", { html: GLOBE_SVG }), btn, note]));
 
-  const smSetActiveTab = (key) => {
-    const slot = $("[data-science-maps]");
-    const tabsSlot = $("[data-sm-tabs]");
-    if (!slot || !tabsSlot) return;
-    $$(".sm-tabs__tab", tabsSlot).forEach(b => {
-      const on = b.dataset.key === key;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    $$(".sm-group", slot).forEach(p => {
-      if (p.dataset.group === key) p.removeAttribute("hidden");
-      else p.setAttribute("hidden", "");
-    });
-    try { sessionStorage.setItem(SM_TAB_KEY, key); } catch {}
+    const title = smText(el("span", { class: "era5-embed__title-txt" }), () => t(a.title, LANG));
+    const desc = smText(el("p", { class: "era5-embed__desc" }), () => t(a.desc, LANG));
+    const open = a.openUrl
+      ? smText(el("a", { class: "btn btn--ghost", href: a.openUrl, target: "_blank", rel: "noopener" }),
+          () => (LANG === "es" ? "Pestaña nueva" : "New tab") + " ↗")
+      : null;
+
+    const block = el("article", { class: "era5-embed reveal" }, [
+      el("header", { class: "era5-embed__head" }, [
+        el("div", {}, [
+          el("div", { class: "era5-embed__label" }, [
+            el("span", { class: "num" }, String(i + 1).padStart(2, "0")), " ", title,
+          ]),
+          desc,
+        ]),
+        el("div", { class: "era5-embed__actions" }, [
+          open,
+          a.repo ? el("a", { class: "btn btn--ghost", href: a.repo, target: "_blank", rel: "noopener" }, "GitHub ↗") : null,
+        ]),
+      ]),
+      frame,
+    ]);
+    block._app = a;
+    return block;
+  };
+
+  const smLinkCard = (c) => {
+    const kids = [];
+    if (c.kicker) kids.push(smText(el("span", { class: "lab-card__kicker" }), () => t(c.kicker, LANG)));
+    kids.push(smText(el("span", { class: "lab-card__title" }), () => t(c.title, LANG)));
+    kids.push(smText(el("p", { class: "lab-card__desc" }), () => t(c.desc, LANG), true));
+    const cls = "lab-card" + (c.feature ? " lab-card--feature" : "");
+    if (c.links && c.links.length) {
+      // a card with several links is a <div>, not one big <a> (no nested anchors)
+      kids.push(el("div", { class: "lab-card__links" }, c.links.map(l =>
+        smText(el("a", { href: l.url, target: "_blank", rel: "noopener" }), () => t(l.label, LANG) + " ↗"))));
+      return el("div", { class: cls }, kids);
+    }
+    kids.push(el("span", { class: "lab-card__url" }, bareHost(c.url) + " ↗"));
+    return el("a", { class: cls + " bare", href: c.url, target: "_blank", rel: "noopener" }, kids);
   };
 
   const renderScienceMaps = () => {
     const slot = $("[data-science-maps]");
-    const tabsSlot = $("[data-sm-tabs]");
-    if (!slot || !tabsSlot) return;
+    if (!slot) return;
     const SM = D.scienceMaps;
-
-    // Page-hero intro comes from data.js so it's editable in one place.
     const introSlot = $("[data-science-maps-intro]");
     if (introSlot && SM.intro) introSlot.textContent = t(SM.intro, LANG);
+    if (slot.dataset.built) { smRefresh(); return; }
 
-    if (slot.dataset.built) {
-      // Retouch translatable text only — never touch the iframes.
-      SM.groups.forEach((g, gi) => {
-        const tab = tabsSlot.children[gi];
-        if (tab) tab.textContent = t(g.label, LANG);
-        const panel = slot.children[gi];
-        if (!panel) return;
-        const gDesc = panel.querySelector(".sm-group__desc");
-        if (gDesc) { gDesc.innerHTML = ""; gDesc.append(renderInlineMd(t(g.desc, LANG))); }
-        g.apps.forEach((a, i) => {
-          const block = panel.children[i + 1];  // children[0] is the group desc
-          if (!block) return;
-          if (a.pending) {
-            block.querySelector(".sm-pending__title").textContent = t(a.title, LANG);
-            block.querySelector(".sm-pending__desc").textContent = t(a.desc, LANG);
-            block.querySelector(".sm-pending__status").textContent = smPendingLine();
-            return;
-          }
-          block.querySelector(".era5-embed__title-txt").textContent = t(a.title, LANG);
-          block.querySelector(".era5-embed__desc").textContent = t(a.desc, LANG);
-          const open = block.querySelector(".era5-embed__actions .btn:not(.btn--ghost)");
-          if (open) open.textContent = smOpenLabel();
-          block.querySelector("iframe").title = t(a.title, LANG);
-        });
-      });
-      return;
-    }
-
-    // Restore the tab the visitor was on (this session), default to the first.
-    let activeKey = SM.groups[0].key;
-    try {
-      const stored = sessionStorage.getItem(SM_TAB_KEY);
-      if (SM.groups.some(g => g.key === stored)) activeKey = stored;
-    } catch {}
-
-    tabsSlot.innerHTML = "";
     slot.innerHTML = "";
-    SM.groups.forEach(g => {
-      const active = g.key === activeKey;
-      tabsSlot.append(el("button", {
-        class: "sm-tabs__tab" + (active ? " active" : ""),
-        type: "button",
-        
-        "data-key": g.key,
-        "aria-pressed": active ? "true" : "false",
-        onclick: () => smSetActiveTab(g.key),
-      }, t(g.label, LANG)));
-
-      const gDesc = el("p", { class: "sm-group__desc" });
-      gDesc.append(renderInlineMd(t(g.desc, LANG)));
-      const panel = el("div", {
-        class: "sm-group",
-        "data-group": g.key,
-        hidden: active ? null : "",
-      }, [gDesc]);
-
-      g.apps.forEach((a, i) => {
-        if (a.pending) {
-          // Placeholder card — no iframe until the app is deployed.
-          panel.append(el("article", { class: "sm-pending reveal" }, [
-            el("h3", { class: "sm-pending__title" }, t(a.title, LANG)),
-            el("p", { class: "sm-pending__desc" }, t(a.desc, LANG)),
-            el("p", { class: "sm-pending__status" }, smPendingLine()),
-            a.repo ? el("a", { class: "btn btn--ghost", href: a.repo, target: "_blank", rel: "noopener" },
-              "GitHub ↗") : null,
-          ]));
-          return;
-        }
-        panel.append(el("article", { class: "era5-embed reveal" }, [
-          el("header", { class: "era5-embed__head" }, [
-            el("div", {}, [
-              el("div", { class: "era5-embed__label" }, [
-                el("span", { class: "num" }, String(i + 1).padStart(2, "0")),
-                " ",
-                el("span", { class: "era5-embed__title-txt" }, t(a.title, LANG)),
-              ]),
-              el("p", { class: "era5-embed__desc" }, t(a.desc, LANG)),
-            ]),
-            el("div", { class: "era5-embed__actions" }, [
-              a.openUrl ? el("a", { class: "btn", href: a.openUrl, target: "_blank", rel: "noopener" },
-                smOpenLabel()) : null,
-              a.repo ? el("a", { class: "btn btn--ghost", href: a.repo, target: "_blank", rel: "noopener" },
-                "GitHub ↗") : null,
-            ]),
-          ]),
-          el("div", { class: "era5-embed__frame" }, [
-            el("iframe", {
-              src: smEmbedSrc(a),
-              title: t(a.title, LANG),
-              loading: "lazy",
-              allow: "fullscreen",
-              referrerpolicy: "no-referrer-when-downgrade",
-            }),
-          ]),
-        ]));
-      });
-      slot.append(panel);
+    SM.sections.forEach((sec, si) => {
+      const label = smText(el("div", { class: "section-label" }), () => "· " + t(sec.label, LANG));
+      const h2 = smText(el("h2", { class: "display" }), () => t(sec.title, LANG), true);
+      const desc = smText(el("p", { class: "sm-group__desc" }), () => t(sec.desc, LANG), true);
+      const body = sec.apps
+        ? el("div", {}, sec.apps.map((a, i) => smAppBlock(a, i)))
+        : el("div", { class: "lab-links reveal" }, (sec.links || []).map(smLinkCard));
+      slot.append(el("section", { class: "sm-section", id: sec.key || "s" + si }, [label, h2, desc, body]));
     });
     slot.dataset.built = "1";
   };
 
-  // Theme toggle → reload embeds in the matching theme.
+  // Theme toggle → reload LAUNCHED embeds in the matching theme.
   document.addEventListener("themechange", () => {
-    const slot = $("[data-science-maps]");
-    if (!slot || !slot.dataset.built) return;
-    D.scienceMaps.groups.forEach(g => {
-      const panel = slot.querySelector(`.sm-group[data-group="${g.key}"]`);
-      if (!panel) return;
-      g.apps.forEach((a, i) => {
-        if (a.pending) return;
-        const block = panel.children[i + 1];  // children[0] is the group desc
-        const iframe = block && block.querySelector("iframe");
-        if (iframe) iframe.src = smEmbedSrc(a);
-      });
+    $$(".era5-embed").forEach(block => {
+      const iframe = block.querySelector(".era5-embed__frame[data-launched] iframe");
+      if (iframe && block._app) iframe.src = smEmbedSrc(block._app);
     });
   });
 
@@ -650,21 +675,36 @@
       const btns = slot.querySelectorAll(".cv-actions a");
       if (btns[0]) btns[0].textContent = dl;
       if (btns[1]) btns[1].textContent = nt;
+      const msg = slot.querySelector(".cv-card__msg");
+      if (msg) msg.textContent = LANG === "es" ? "En el teléfono, el CV se abre en el visor de PDF del dispositivo (pesa menos de 100 KB)." : "On phones and tablets the CV opens in your device's PDF viewer (it's under 100 KB).";
       return;
     }
 
     slot.innerHTML = "";
-    slot.append(
-      el("div", { class: "cv-stage" }, [
-        el("div", { class: "cv-actions" }, [
-          el("a", { class: "btn", href: D.cv.pdf, download: "" }, dl),
-          el("a", { class: "btn btn--ghost", href: D.cv.pdf, target: "_blank", rel: "noopener" }, nt),
+    const actions = el("div", { class: "cv-actions" }, [
+      el("a", { class: "btn", href: D.cv.pdf, download: "" }, dl),
+      el("a", { class: "btn btn--ghost", href: D.cv.pdf, target: "_blank", rel: "noopener" }, nt),
+    ]);
+    // Touch devices: iOS Safari renders only page 1 of a PDF inside an iframe
+    // and Android Chrome renders none, so phones/tablets get the native viewer.
+    const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (touch) {
+      slot.append(el("div", { class: "cv-stage" }, [
+        el("div", { class: "cv-card" }, [
+          el("p", { class: "cv-card__msg" }, LANG === "es" ? "En el teléfono, el CV se abre en el visor de PDF del dispositivo (pesa menos de 100 KB)." : "On phones and tablets the CV opens in your device's PDF viewer (it's under 100 KB)."),
+          actions,
         ]),
-        el("div", { class: "cv-embed" }, [
-          el("iframe", { src: D.cv.pdf + "#view=FitH", title: "CV PDF", loading: "lazy" }),
-        ]),
-      ])
-    );
+      ]));
+    } else {
+      slot.append(
+        el("div", { class: "cv-stage" }, [
+          actions,
+          el("div", { class: "cv-embed" }, [
+            el("iframe", { src: D.cv.pdf + "#view=FitH", title: "CV PDF", loading: "lazy" }),
+          ]),
+        ])
+      );
+    }
     slot.dataset.built = "1";
   };
 
@@ -697,17 +737,20 @@
       vids.forEach(v => { v.src = v.dataset.src; v.play().catch(() => {}); });
       return;
     }
+    // Reduced-motion visitors get the poster frame + play controls instead of autoplay.
+    const still = prefersReducedMotion();
     vio = new IntersectionObserver(entries => {
       entries.forEach(e => {
         const v = e.target;
         if (e.isIntersecting) {
           if (!v.src) v.src = v.dataset.src;
+          if (still) { v.controls = true; return; }
           v.play().catch(() => {});
         } else {
           v.pause();
         }
       });
-    }, { rootMargin: "120px 0px", threshold: 0.05 });
+    }, { rootMargin: "200px 0px", threshold: 0.01 });
     vids.forEach(v => vio.observe(v));
   };
 
@@ -724,7 +767,7 @@
   const applyTweaks = () => {
     document.documentElement.style.setProperty("--accent-h", TWEAKS.accentHue);
     const hero = $(".hero__video");
-    if (hero) hero.playbackRate = TWEAKS.otisSpeed;
+    if (hero) hero.defaultPlaybackRate = hero.playbackRate = TWEAKS.otisSpeed;
     document.dispatchEvent(new CustomEvent("tweakschange", { detail: { ...TWEAKS } }));
   };
 
@@ -783,12 +826,22 @@
   // Pick the right encode with JS: browsers don't reliably honour the `media`
   // attribute on <video><source>, so a plain <source> list would send the
   // 480p file to phones.
+  // Phones / portrait screens get a portrait crop of the loop (the eye stays
+  // centred and it's sharper per byte than a shrunken landscape file).
+  // Desktops get VP9 WebM, or H.264 MP4 where WebM isn't supported.
+  // Reduced-motion or Data-Saver visitors keep the still poster frame.
   const initHeroVideo = () => {
     const v = $(".hero__video");
     if (!v || v.src) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (prefersReducedMotion() || saveData) { v.removeAttribute("autoplay"); return; }
     const w = window.innerWidth || document.documentElement.clientWidth || 1024;
-    v.src = w < 760 ? v.dataset.srcMobile : v.dataset.srcDesktop;
-    v.playbackRate = TWEAKS.otisSpeed;
+    const h = window.innerHeight || document.documentElement.clientHeight || 768;
+    const portrait = w < 760 || w / h < 0.8;
+    const webm = v.canPlayType && v.canPlayType('video/webm; codecs="vp9"');
+    v.src = portrait ? v.dataset.srcMobile : (webm ? v.dataset.srcDesktop : v.dataset.srcDesktopMp4);
+    v.defaultPlaybackRate = v.playbackRate = TWEAKS.otisSpeed;
+    v.play().catch(() => {});
   };
 
   const renderHeroMeta = () => {
@@ -831,12 +884,24 @@
   };
 
   const boot = () => {
+    // Skip-link target: the first content section after the hero
+    const first = $("section.block");
+    if (first && !$("#content")) {
+      if (first.id) first.insertAdjacentElement("beforebegin", el("span", { id: "content", tabindex: "-1" }));
+      else first.id = "content";
+    }
     document.documentElement.setAttribute("data-lang", LANG);
     document.documentElement.lang = LANG;
     applyTweaks();
     initHeroVideo();
     renderAll();
     syncThemeColorMeta();
+    // Content is drawn by JS, so the browser's own #anchor jump (e.g.
+    // research.html#aquaplanet) ran before the target existed: redo it now.
+    if (location.hash) {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
   };
 
   // Initial run after DOM ready

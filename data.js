@@ -30,6 +30,21 @@ window.SITE_DATA = {
   },
 
   // --------------------------------------------------------------------------
+  // ANNOUNCEMENT — optional "next up" chip under the home-page hero text.
+  // It hides itself automatically the day after `until`. Delete the block
+  // (or set it to null) when you don't need one.
+  // --------------------------------------------------------------------------
+  announcement: {
+    until: "2026-12-11",
+    href: "places.html#agu26",
+    kicker: { en: "AGU26", es: "AGU26" },
+    text: {
+      en: "Talk Tue 8 Dec · Poster Fri 11 Dec · San Francisco",
+      es: "Charla mar 8 dic · Póster vie 11 dic · San Francisco",
+    },
+  },
+
+  // --------------------------------------------------------------------------
   // ABOUT — paragraphs shown in the About section on the home page
   // --------------------------------------------------------------------------
   about: {
@@ -52,33 +67,34 @@ window.SITE_DATA = {
   facts: [
     { label: { en: "Field",     es: "Campo" },        value: { en: "Tropical Meteorology", es: "Meteorología Tropical" } },
     { label: { en: "Lab",       es: "Laboratorio" },  value: "Chavas Group" },
-    { label: { en: "Tools",     es: "Herramientas" }, value: "Python · MPAS-A · SpeedyWeather" },
+    { label: { en: "Tools",     es: "Herramientas" }, value: "Python · MPAS-A · TempestExtremes · Julia" },
     { label: { en: "Languages", es: "Idiomas" },      value: "Español · English · 日本語 (少しだけ)" },
   ],
 
   // --------------------------------------------------------------------------
   // HOME EVIDENCE BEAT — a moment of actual science between About and News.
   // --------------------------------------------------------------------------
-  evidence: {
+evidence: {
     label: { en: "From the models", es: "Desde los modelos" },
     title: {
-      en: "The wandering rain belt",
-      es: "La franja de lluvia errante",
+      en: "A planet with no land",
+      es: "Un planeta sin tierra",
     },
     body: {
-      en: "A year of tropical rainfall in a [SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl) experiment: Earth's continents, a slab ocean, and *no mountains*. The sun swings through 47° of latitude every year; the gold line tracks how far the rains actually follow. The ocean's thermal memory keeps them pinned near the equator. Every cell you see is the model's real grid.",
-      es: "Un año de lluvia tropical en un experimento con [SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl): los continentes de la Tierra, un océano de capa mixta y *sin montañas*. El sol recorre 47° de latitud cada año; la línea dorada muestra cuánto lo siguen realmente las lluvias. La memoria térmica del océano las mantiene ancladas cerca del ecuador. Cada celda que ves es la malla real del modelo.",
+      en: "An ocean-covered Earth simulated with MPAS-Atmosphere at 3-km spacing across the tropics: Rosimar Ríos-Berríos's runs at NSF NCAR, which I tracked during my 2026 internship. Rain glows in fire colours, storm tracks are coloured by strength, and the dashed line marks the rain belt (the ITCZ). Watch where the storms are born: about 10° north of the heaviest rain, along a strip of low-level spin.",
+      es: "Una Tierra cubierta de océano simulada con MPAS-Atmosphere a 3 km de resolución en los trópicos: las corridas de Rosimar Ríos-Berríos en NSF NCAR, que rastreé durante mi pasantía de 2026. La lluvia brilla en colores de fuego, las trayectorias se colorean por intensidad y la línea punteada marca la franja de lluvia (la ZCIT). Fíjate dónde nacen las tormentas: unos 10° al norte de la lluvia más intensa, a lo largo de una franja de giro en niveles bajos.",
     },
     media: {
-      src: "assets/research/speedy-itcz-healpix.mp4",
-      poster: "assets/research/speedy-itcz-healpix-poster.jpg",
+      src: "assets/research/aquaplanet-3km-globe.mp4",
+      poster: "assets/research/aquaplanet-3km-globe-poster.jpg",
+      w: 900, h: 1054,
       caption: {
-        en: "SpeedyWeather.jl · OctaHEALPix grid · year 6 of 6 · rendered on a laptop",
-        es: "SpeedyWeather.jl · malla OctaHEALPix · año 6 de 6 · renderizado en una laptop",
+        en: "MPAS-A 3-km aquaplanet (29 million cells) · precipitation, tropical cyclone tracks from TD to Cat 5, dashed ITCZ · dates follow the model calendar",
+        es: "Aquaplaneta MPAS-A de 3 km (29 millones de celdas) · precipitación, trayectorias de ciclones de DT a Cat 5, ZCIT punteada · fechas del calendario del modelo",
       },
     },
     cta: {
-      href: "research.html",
+      href: "research.html#aquaplanet",
       label: { en: "See the research", es: "Ver la investigación" },
     },
   },
@@ -89,6 +105,55 @@ window.SITE_DATA = {
   // Optional fields: featured, link, mediaSrc, mediaPoster, mediaCaption
   // --------------------------------------------------------------------------
   news: [
+    {
+      date: "2026-12-08",
+      tag: { en: "Conference", es: "Congreso" },
+      featured: true,
+      title: {
+        en: "AGU26: a talk on ITCZ breakdowns and a poster on mountains and hurricanes",
+        es: "AGU26: una charla sobre rupturas de la ZCIT y un póster sobre montañas y huracanes",
+      },
+      body: {
+        en: "Two presentations in San Francisco. *Tuesday 8 Dec* (15:25, Moscone West 3001, A23H-08): the first 44-year record of how the East Pacific ITCZ breaks down. *Friday 11 Dec* (08:30–12:00, Poster Hall, A51Z-0706): why the East Pacific produces so many tropical cyclones. Spoiler: the Andes.",
+        es: "Dos presentaciones en San Francisco. *Martes 8 dic* (15:25, Moscone West 3001, A23H-08): el primer registro de 44 años de cómo se rompe la ZCIT del Pacífico Oriental. *Viernes 11 dic* (08:30–12:00, sala de pósteres, A51Z-0706): por qué el Pacífico Oriental produce tantos ciclones tropicales. Spoiler: los Andes.",
+      },
+      link: {
+        url: "places.html#agu26",
+        label: { en: "Poster, methods brief & QR", es: "Póster, resumen de métodos y QR" },
+      },
+    },
+    {
+      date: "2026-12-01",
+      tag: { en: "Paper", es: "Artículo" },
+      title: {
+        en: "Seed-diversity paper heading to JGR: Atmospheres",
+        es: "El artículo de diversidad de semillas va rumbo a JGR: Atmospheres",
+      },
+      body: {
+        en: "With Dan Chavas and Jane Baldwin (UC Irvine). Only a quarter of East Pacific storm seeds ride on an easterly wave, and those develop 2.6× as often, yet seeds with no wave still produce about half of all tropical cyclones. Submission is imminent.",
+        es: "Con Dan Chavas y Jane Baldwin (UC Irvine). Solo una cuarta parte de las semillas de tormenta del Pacífico Oriental viaja en una onda del este, y esas se desarrollan 2.6 veces más seguido; aun así, las semillas sin onda producen cerca de la mitad de todos los ciclones tropicales. El envío es inminente.",
+      },
+      link: {
+        url: "research.html#seed-diversity",
+        label: { en: "What we found", es: "Qué encontramos" },
+      },
+    },
+    {
+      date: "2026-09-10",
+      tag: { en: "Internship", es: "Pasantía" },
+      title: {
+        en: "NSF NCAR internship: storms on a water world with Rosi Ríos-Berríos",
+        es: "Pasantía en NSF NCAR: tormentas en un mundo de agua con Rosi Ríos-Berríos",
+      },
+      body: {
+        en: "Spent August–September 2026 at NCAR's Mesoscale & Microscale Meteorology Lab, tracking tropical cyclones and their seeds in Rosi's 3-km MPAS aquaplanet runs, and testing whether my ITCZ-breakdown classifier carries over to a model world. It didn't, cleanly, which taught me more about the classifier than a success would have.",
+        es: "Pasé agosto y septiembre de 2026 en el Laboratorio de Meteorología de Mesoescala y Microescala de NCAR, rastreando ciclones tropicales y sus semillas en las corridas de aquaplaneta de 3 km de Rosi con MPAS, y probando si mi clasificador de rupturas de la ZCIT funciona en un mundo modelado. No funcionó del todo, y eso me enseñó más sobre el clasificador que un éxito.",
+      },
+      link: {
+        url: "research.html#aquaplanet",
+        label: { en: "The aquaplanet project", es: "El proyecto del aquaplaneta" },
+      },
+    },
     {
       date: "2026-04-03",
       tag: { en: "Award", es: "Premiación" },
@@ -204,6 +269,9 @@ window.SITE_DATA = {
   research: [
     {
       num: "01",
+      id: "landfalls",
+      short: { en: "Landfalls", es: "Llegadas a tierra" },
+      status: { en: "Published · Geophysical Research Letters, 2025", es: "Publicado · Geophysical Research Letters, 2025" },
       title: {
         en: "Why Pacific Hurricanes Strike Mexico, and When",
         es: "Por qué los huracanes del Pacífico golpean México, y cuándo",
@@ -223,6 +291,7 @@ window.SITE_DATA = {
       media: {
         kind: "image",
         src: "assets/research/grl-scheme.jpg",
+        w: 1600, h: 1647,
         caption: {
           en: "The June steering tug-of-war (Fig. 4b, GRL 2025): ITCZ cross-equatorial winds (red) vs the Caribbean jet (blue) and gap winds (purple) at Tehuantepec, Papagayo, Panama",
           es: "El estira y afloja de junio (Fig. 4b, GRL 2025): vientos de la ZCIT que cruzan el ecuador (rojo) vs el jet del Caribe (azul) y los vientos de paso (morado) en Tehuantepec, Papagayo, Panamá",
@@ -235,57 +304,176 @@ window.SITE_DATA = {
     },
     {
       num: "02",
+      id: "seed-diversity",
+      short: { en: "Seed diversity", es: "Diversidad de semillas" },
+      status: { en: "Manuscript · to be submitted to JGR: Atmospheres", es: "Manuscrito · por enviarse a JGR: Atmospheres" },
       title: {
-        en: "ITCZ Breakdown & the Seeds of East Pacific Cyclones",
-        es: "Ruptura de la ZCIT y las semillas de los ciclones del Pacífico Oriental",
+        en: "Not Every Hurricane Needs a Wave: Seed Diversity in the East Pacific",
+        es: "No todo huracán necesita una onda: la diversidad de semillas en el Pacífico Oriental",
       },
-      tags: ["ITCZ", "Cyclogenesis", "TC Seeds", "GridSat", "ERA5"],
+      tags: ["TC Seeds", "Easterly Waves", "Cyclogenesis", "ERA5", "MERRA-2"],
       body: {
-        en: "Sometimes the tropical rain band itself becomes unstable and rolls up into a string of vortices, an *ITCZ breakdown*. I'm building the climatology of these events and asking how often they seed tropical cyclones in the Eastern North Pacific, combining satellite IR imagery, CNN-derived ITCZ axes, seed tracks, and ERA5 fields. Early results (AGU 2025, AMS 2026): seeds born near the curvature-rich, *moisture-trough* state of the band develop into storms far more often than seeds sitting in the classic shear-dominated ITCZ.",
-        es: "A veces la propia banda de lluvia tropical se vuelve inestable y se enrolla en una cadena de vórtices, una *ruptura de la ZCIT*. Estoy construyendo la climatología de estos eventos y preguntando con qué frecuencia siembran ciclones tropicales en el Pacífico Norte oriental, combinando imágenes IR de satélite, ejes de la ZCIT derivados con redes neuronales, trayectorias de semillas y campos de ERA5. Resultados preliminares (AGU 2025, AMS 2026): las semillas nacidas cerca del estado rico en curvatura (la *vaguada húmeda*) se convierten en tormentas mucho más seguido que las semillas en la ZCIT clásica dominada por cizalladura.",
+        en: "Every tropical cyclone starts as a *seed*: a weak, spinning disturbance. In the eastern and central North Pacific the textbook seed is an easterly wave arriving from the east, but plenty of seeds form without one, from ITCZ breakdowns, Central American gyres or gap-wind jets. We followed 7,416 seeds (May–November, 1981–2021) and asked which ones become storms. Seeds riding an easterly wave develop 2.6× as often, and the advantage holds even in the same thermodynamic environment, which points to the seeds' own structure: developing non-wave seeds are more *bottom-heavy*, while wave seeds carry more spin at mid levels.",
+        es: "Todo ciclón tropical empieza como una *semilla*: una perturbación débil que gira. En el Pacífico Norte oriental y central la semilla de libro es una onda del este que llega desde el este, pero muchas semillas se forman sin ella: en rupturas de la ZCIT, giros centroamericanos o chorros de viento de paso. Seguimos 7,416 semillas (mayo–noviembre, 1981–2021) y preguntamos cuáles se vuelven tormentas. Las semillas que viajan en una onda del este se desarrollan 2.6 veces más seguido, y la ventaja se mantiene incluso en el mismo ambiente termodinámico, lo que apunta a la estructura de la propia semilla: las semillas sin onda que se desarrollan concentran su giro cerca de la superficie, mientras que las de onda tienen más giro en niveles medios.",
+      },
+      stats: [
+        { num: "7,416", label: { en: "seeds tracked, 1981–2021", es: "semillas rastreadas, 1981–2021" } },
+        { num: "2.6×", label: { en: "more likely to develop with a wave (12.2% vs 4.6%)", es: "más probable que se desarrollen con onda (12.2 % vs 4.6 %)" } },
+        { num: "53%", label: { en: "of storm-making seeds had no wave", es: "de las semillas que formaron tormentas no tenían onda" } },
+        { num: "11.2%", label: { en: "develop rate of seeds in stormy ITCZ strips, close to wave seeds", es: "tasa de desarrollo de semillas en franjas activas de la ZCIT, cerca de las de onda" } },
+      ],
+      body2: {
+        en: "The bottom line: East Pacific cyclogenesis depends on *both* kinds of seeds, so a view that only follows easterly waves misses about half the story. With Dan Chavas and Jane Baldwin (UC Irvine). Earlier versions of this work won second place for a student poster at AMS Hurricanes 2026.",
+        es: "La conclusión: la ciclogénesis del Pacífico Oriental depende de *ambos* tipos de semillas, así que una visión que solo sigue a las ondas del este se pierde cerca de la mitad de la historia. Con Dan Chavas y Jane Baldwin (UC Irvine). Versiones previas de este trabajo ganaron el segundo lugar de póster estudiantil en AMS Hurricanes 2026.",
       },
       media: {
-        kind: "video",
-        src: "assets/research/itcz-breakdown-case27.mp4",
-        poster: "assets/research/itcz-breakdown-case27-poster.jpg",
+        kind: "image",
+        src: "assets/research/seed-types-examples.webp",
+        w: 1500, h: 1093,
         caption: {
-          en: "A textbook vortex roll-up, 19–26 Sep 2000: satellite IR (top), CNN-tracked ITCZ/moisture-trough axes (middle), seed tracks (bottom). No named storm ever forms.",
-          es: "Un enrollamiento de vórtices de libro, 19–26 sep 2000: IR de satélite (arriba), ejes ZCIT/vaguada húmeda por CNN (centro), trayectorias de semillas (abajo). Ninguna tormenta con nombre llega a formarse.",
+          en: "Four real seeds that became named storms: one riding an easterly wave (Flossie, 2019) and three with no wave, from an ITCZ breakdown (Huko, 2002), a Central American gyre (Hilary, 2005) and a gap-wind jet (Blas, 1998). Infrared satellite imagery with 850-hPa vorticity.",
+          es: "Cuatro semillas reales que se volvieron tormentas con nombre: una en una onda del este (Flossie, 2019) y tres sin onda, de una ruptura de la ZCIT (Huko, 2002), un giro centroamericano (Hilary, 2005) y un chorro de viento de paso (Blas, 1998). Imágenes infrarrojas de satélite con vorticidad en 850 hPa.",
         },
+      },
+      link: {
+        url: "assets/places/ams2026-poster.pdf",
+        label: { en: "AMS 2026 poster (PDF)", es: "Póster AMS 2026 (PDF)" },
       },
     },
     {
       num: "03",
+      id: "itcz-breakdown",
+      short: { en: "ITCZ breakdowns", es: "Rupturas de la ZCIT" },
+      status: { en: "In preparation · AGU26 talk A23H-08", es: "En preparación · charla AGU26 A23H-08" },
       title: {
-        en: "Terrain Surgery: What the Mountains Do to East Pacific Hurricanes",
-        es: "Cirugía de terreno: lo que las montañas le hacen a los huracanes del Pacífico Oriental",
+        en: "When the Rain Band Breaks: Classifying ITCZ Breakdowns",
+        es: "Cuando la banda de lluvia se rompe: clasificando las rupturas de la ZCIT",
       },
-      tags: ["MPAS-A", "Modeling", "Orography", "TC Genesis"],
+      tags: ["ITCZ", "Vortex Roll-up", "Easterly Waves", "CNN", "ERA5", "GridSat"],
       body: {
-        en: "What if the Andes and the Central American cordillera simply weren't there? In year-long global simulations with MPAS-Atmosphere on a variable-resolution mesh (refined to 15 km over the East Pacific), we surgically flatten the mountains and watch the basin respond: tracked storms collapse from 29 to 12, the ITCZ slides equatorward, and the low-shear incubator that shelters developing storms disappears. The mountains, it turns out, are quietly running the show.",
-        es: "¿Y si los Andes y la cordillera centroamericana simplemente no estuvieran? En simulaciones globales de un año con MPAS-Atmosphere sobre una malla de resolución variable (refinada a 15 km sobre el Pacífico Oriental), aplanamos quirúrgicamente las montañas y observamos la respuesta de la cuenca: las tormentas detectadas se desploman de 29 a 12, la ZCIT se desliza hacia el ecuador, y desaparece la incubadora de baja cizalladura que protege a las tormentas en formación. Resulta que las montañas dirigen la función calladamente.",
+        en: "Every so often the East Pacific ITCZ, the band of rain hugging 10°N, stops being a band: it undulates and breaks into a row of vortices, and some of them become hurricanes. Wang & Magnusdottir (2006) sorted these *ITCZ breakdowns* by hand into two kinds: the band rolling itself up in place (*vortex roll-up*), or a breakdown triggered by a *westward-travelling disturbance* such as an easterly wave. Only five seasons had ever been classified. I built a physics-based classifier that makes that call objectively from reanalysis. Each event becomes a point on a plane (how much of the band switches from its ITCZ state to a monsoon-trough state, and how concentrated its low-level spin becomes) and a decision line splits roll-up from wave.",
+        es: "De vez en cuando la ZCIT del Pacífico Oriental, la banda de lluvia pegada a los 10°N, deja de ser una banda: ondula y se rompe en una hilera de vórtices, y algunos se vuelven huracanes. Wang y Magnusdottir (2006) clasificaron estas *rupturas de la ZCIT* a mano en dos tipos: la banda que se enrolla sola en su lugar (*enrollamiento de vórtices*) o una ruptura detonada por una *perturbación que viaja al oeste*, como una onda del este. Solo se habían clasificado cinco temporadas. Construí un clasificador basado en la física que toma esa decisión de forma objetiva con reanálisis. Cada evento se vuelve un punto en un plano (qué tanto de la banda pasa de su estado de ZCIT a uno de vaguada monzónica, y qué tan concentrado se vuelve su giro en niveles bajos) y una línea de decisión separa enrollamiento de onda.",
+      },
+      stats: [
+        { num: "1,205", label: { en: "events classified, 1980–2023", es: "eventos clasificados, 1980–2023" } },
+        { num: "74%", label: { en: "accuracy on 54 hand-labelled cases (AUC 0.87)", es: "de acierto en 54 casos etiquetados a mano (AUC 0.87)" } },
+        { num: "44 yr", label: { en: "first multidecadal record of breakdown mechanisms", es: "primer registro multidecadal de mecanismos de ruptura" } },
+      ],
+      body2: {
+        en: "A wind-only version of the plane (no neural network required) shows no detectable loss of skill, so it can travel to climate models; I tried exactly that with a 3-km aquaplanet at NCAR (next project). One caveat I keep front and centre: this is a *classifier*, not a detector. It says which mechanism broke the band, not how often breakdowns happen.",
+        es: "Una versión del plano que solo usa vientos (sin red neuronal) no muestra pérdida detectable de habilidad, así que puede viajar a modelos climáticos; justo eso intenté con un aquaplaneta de 3 km en NCAR (siguiente proyecto). Una advertencia que mantengo al frente: esto es un *clasificador*, no un detector. Dice qué mecanismo rompió la banda, no con qué frecuencia ocurren las rupturas.",
       },
       media: {
         kind: "video",
-        src: "assets/research/mpas-terrain-surgery.mp4",
-        poster: "assets/research/mpas-terrain-surgery-poster.jpg",
+        src: "assets/research/itcz-rollup-2000.mp4",
+        poster: "assets/research/itcz-rollup-2000-poster.jpg",
+        w: 1280, h: 720,
         caption: {
-          en: "The surgery itself: the cordillera is erased, and East & Central Pacific TCs drop 29 → 12",
-          es: "La cirugía misma: la cordillera se borra, y los CT del Pacífico Oriental y Central caen 29 → 12",
+          en: "Vortex roll-up, 15–26 July 2000: GridSat infrared, the ITCZ (orange) and monsoon-trough (green) axes found by a neural network, breakdown seeds, and a time–longitude strip of low-level spin. The ribbon cuts itself into vortices and one becomes Hurricane Daniel.",
+          es: "Enrollamiento de vórtices, 15–26 de julio de 2000: infrarrojo GridSat, los ejes de la ZCIT (naranja) y de la vaguada monzónica (verde) detectados por una red neuronal, semillas de ruptura y una franja tiempo–longitud del giro en niveles bajos. La cinta se corta en vórtices y uno se vuelve el huracán Daniel.",
+        },
+      },
+      media2: {
+        kind: "image",
+        src: "assets/research/itcz-plane.webp",
+        w: 1400, h: 1082,
+        caption: {
+          en: "The plane: 54 hand-classified events (orange circles: vortex roll-up; blue triangles: easterly wave) and the fitted decision line. Grey dots are 400 reference windows.",
+          es: "El plano: 54 eventos clasificados a mano (círculos naranjas: enrollamiento de vórtices; triángulos azules: onda del este) y la línea de decisión ajustada. Los puntos grises son 400 ventanas de referencia.",
+        },
+      },
+      link: {
+        url: "places.html#agu26",
+        label: { en: "AGU26 talk details", es: "Detalles de la charla en AGU26" },
+      },
+    },
+    {
+      num: "04",
+      id: "aquaplanet",
+      short: { en: "3-km aquaplanet", es: "Aquaplaneta de 3 km" },
+      status: { en: "NSF NCAR internship · Aug–Sep 2026", es: "Pasantía en NSF NCAR · ago–sep 2026" },
+      title: {
+        en: "Storms on a Water World: a 3-km Aquaplanet at NCAR",
+        es: "Tormentas en un mundo de agua: un aquaplaneta de 3 km en NCAR",
+      },
+      tags: ["MPAS-A", "Aquaplanet", "3 km", "TempestExtremes", "NSF NCAR"],
+      body: {
+        en: "With Rosimar Ríos-Berríos at NCAR's Mesoscale & Microscale Meteorology Lab, I worked with her global MPAS-Atmosphere simulations of an Earth with no land: 29 million cells, 3-km spacing across the tropics, an ocean whose warmest water sits at 9.5°N, plus twin worlds 4 K warmer and 4 K cooler. I tracked every tropical cyclone and seed with TempestExtremes (after first working out why the native 3-km fields produced 27 million fake lows: lossy compression in the archive) and tested whether the ITCZ-breakdown plane carries over to a model world.",
+        es: "Con Rosimar Ríos-Berríos en el Laboratorio de Meteorología de Mesoescala y Microescala de NCAR, trabajé con sus simulaciones globales de MPAS-Atmosphere de una Tierra sin continentes: 29 millones de celdas, 3 km de resolución en los trópicos, un océano cuya agua más cálida está en 9.5°N, y mundos gemelos 4 K más cálido y 4 K más frío. Rastreé cada ciclón tropical y cada semilla con TempestExtremes (después de descubrir por qué los campos nativos de 3 km producían 27 millones de bajas falsas: la compresión con pérdida del archivo) y probé si el plano de rupturas de la ZCIT funciona en un mundo modelado.",
+      },
+      stats: [
+        { num: "137", label: { en: "tropical cyclones in six months of the control world", es: "ciclones tropicales en seis meses del mundo de control" } },
+        { num: "~10°", label: { en: "storms form this far poleward of the heaviest rain", es: "así de lejos de la lluvia más intensa, hacia el polo, nacen las tormentas" } },
+        { num: "+32%", label: { en: "ITCZ rainfall in the 4 K warmer world, with no shift in latitude", es: "lluvia de la ZCIT en el mundo 4 K más cálido, sin cambio de latitud" } },
+      ],
+      body2: {
+        en: "Storms are born along a strip of low-level spin near 12°N, not under the rain belt at 2.5°N, and none formed south of the equator. The breakdown plane did *not* transfer cleanly: in the model, arbitrary method choices moved it more than the difference between model and observations. That negative result says a lot about what the classifier really measures. How warming changes storm numbers is still tentative here.",
+        es: "Las tormentas nacen a lo largo de una franja de giro en niveles bajos cerca de 12°N, no bajo la franja de lluvia en 2.5°N, y ninguna se formó al sur del ecuador. El plano de rupturas *no* se transfirió limpiamente: en el modelo, decisiones arbitrarias de método lo movieron más que la diferencia entre modelo y observaciones. Ese resultado negativo dice mucho de lo que el clasificador realmente mide. Cómo cambia el número de tormentas con el calentamiento sigue siendo tentativo aquí.",
+      },
+      media: {
+        kind: "video",
+        src: "assets/research/aquaplanet-3km-globe.mp4",
+        poster: "assets/research/aquaplanet-3km-globe-poster.jpg",
+        w: 900, h: 1054,
+        caption: {
+          en: "Rosi's 3-km MPAS-A aquaplanet: precipitation, tropical cyclone tracks coloured by category, the dashed ITCZ (precipitation centroid) and a cloud-top close-up of a Cat 5. Dates follow the model calendar.",
+          es: "El aquaplaneta MPAS-A de 3 km de Rosi: precipitación, trayectorias de ciclones coloreadas por categoría, la ZCIT punteada (centroide de precipitación) y un acercamiento a las nubes de un Cat 5. Las fechas siguen el calendario del modelo.",
+        },
+      },
+    },
+    {
+      num: "05",
+      id: "andes",
+      short: { en: "Mountains & hurricanes", es: "Montañas y huracanes" },
+      status: { en: "Manuscript in preparation · AGU26 poster A51Z-0706", es: "Manuscrito en preparación · póster AGU26 A51Z-0706" },
+      title: {
+        en: "Why the East Pacific Makes So Many Hurricanes: Ask the Andes",
+        es: "Por qué el Pacífico Oriental produce tantos huracanes: pregúntale a los Andes",
+      },
+      tags: ["MPAS-A", "Orography", "TC Genesis", "ITCZ", "Easterly Waves"],
+      body: {
+        en: "Per square kilometre of ocean, the eastern North Pacific forms more tropical cyclones than anywhere on Earth: about twice any other basin. Why? In 46 global MPAS-Atmosphere simulations (refined to 15 km over the tropical Pacific and the Americas; the seasons of 2015 and 2025, three members each) we lower the Andes and the Central American mountains to a smooth ramp, together and separately, and count what's left. Remove both ranges and only about a third of the storms remain.",
+        es: "Por kilómetro cuadrado de océano, el Pacífico Norte oriental forma más ciclones tropicales que ningún otro lugar del planeta: cerca del doble que cualquier otra cuenca. ¿Por qué? En 46 simulaciones globales de MPAS-Atmosphere (refinadas a 15 km sobre el Pacífico tropical y las Américas; las temporadas de 2015 y 2025, tres miembros cada una) bajamos los Andes y las montañas de Centroamérica a una rampa suave, juntas y por separado, y contamos lo que queda. Quita ambas cordilleras y solo queda cerca de un tercio de las tormentas.",
+      },
+      stats: [
+        { num: "×0.36", label: { en: "TCs left with both ranges removed (78 → 28)", es: "CT que quedan sin ambas cordilleras (78 → 28)" } },
+        { num: "5.2 → 2.6", label: { en: "m/s of cyclonic shear along the rain band", es: "m/s de cizalladura ciclónica a lo largo de la banda de lluvia" } },
+        { num: "105 → 33", label: { en: "seeds born at 5–10°N", es: "semillas nacidas entre 5 y 10°N" } },
+        { num: "32 → 118", label: { en: "Atlantic waves crossing in, which then stop growing", es: "ondas del Atlántico que cruzan, y que luego dejan de crecer" } },
+      ],
+      body2: {
+        en: "The Andes do most of the work. They shelter low-level westerlies at 4–10°N that wrap the ITCZ into a strip of cyclonic shear, where seeds form and easterly waves grow. Take them away and more waves cross from the Atlantic, but they arrive into a band that no longer feeds them (eddy kinetic energy −34%). Removing Central America alone does the opposite and *adds* storms (×1.45, still uncertain). The mountains, it turns out, quietly run the basin. Methods in a [two-page brief (PDF)](agu26/methods-brief.pdf).",
+        es: "Los Andes hacen la mayor parte del trabajo. Resguardan *westerlies* de niveles bajos entre 4 y 10°N que envuelven a la ZCIT en una franja de cizalladura ciclónica, donde nacen las semillas y crecen las ondas del este. Quítalos y cruzan más ondas desde el Atlántico, pero llegan a una banda que ya no las alimenta (energía cinética de remolinos −34 %). Quitar solo Centroamérica hace lo contrario y *añade* tormentas (×1.45, aún incierto). Resulta que las montañas dirigen la cuenca calladamente. Métodos en un [resumen de dos páginas (PDF)](agu26/methods-brief.pdf).",
+      },
+      media: {
+        kind: "image",
+        src: "assets/research/andes-two-worlds.webp",
+        w: 1800, h: 577,
+        caption: {
+          en: "Real mountains (left, 78 TCs) vs both ranges lowered (right, 28 TCs): genesis density and every storm's birthplace over six simulated seasons at 60–15 km. Glass marks the lowered terrain. Tap to enlarge.",
+          es: "Montañas reales (izquierda, 78 CT) vs ambas cordilleras bajadas (derecha, 28 CT): densidad de génesis y el lugar de nacimiento de cada tormenta en seis temporadas simuladas a 60–15 km. El vidrio marca el terreno bajado. Toca para ampliar.",
         },
       },
       media2: {
         kind: "video",
         src: "assets/research/mpas-living-planet.mp4",
         poster: "assets/research/mpas-living-planet-poster.jpg",
+        w: 794, h: 960,
         caption: {
           en: "The control run as a living planet: ventilated potential intensity glowing over the oceans, the ITCZ in gold, TC tracks growing by intensity, with the 60→15 km mesh visible as texture",
           es: "La simulación de control como planeta vivo: la intensidad potencial ventilada brilla sobre los océanos, la ZCIT en dorado, trayectorias de CT creciendo por intensidad, con la malla de 60→15 km visible como textura",
         },
       },
+      link: {
+        url: "places.html#agu26",
+        label: { en: "AGU26 poster", es: "Póster de AGU26" },
+      },
     },
     {
-      num: "04",
+      num: "06",
+      id: "rain-belt",
+      short: { en: "Rain belt", es: "Franja de lluvia" },
+      status: { en: "Side quest · NCAS summer school 2025", es: "Misión secundaria · escuela de verano NCAS 2025" },
       title: {
         en: "The Wandering Rain Belt (a SpeedyWeather side quest)",
         es: "La franja de lluvia errante (una misión secundaria con SpeedyWeather)",
@@ -299,6 +487,7 @@ window.SITE_DATA = {
         kind: "video",
         src: "assets/research/speedy-itcz-healpix.mp4",
         poster: "assets/research/speedy-itcz-healpix-poster.jpg",
+        w: 1280, h: 720,
         caption: {
           en: "Every polygon is a real model cell (OctaHEALPix grid). Rainfall glows teal-to-white, and the gold line tracks the rain belt against the sun",
           es: "Cada polígono es una celda real del modelo (malla OctaHEALPix). La lluvia brilla de turquesa a blanco y la línea dorada sigue la franja de lluvia frente al sol",
@@ -306,7 +495,10 @@ window.SITE_DATA = {
       },
     },
     {
-      num: "05",
+      num: "07",
+      id: "monsoons",
+      short: { en: "Monsoons × cyclones", es: "Monzones × ciclones" },
+      status: { en: "Next up", es: "Lo que sigue" },
       title: {
         en: "Monsoon and Cyclone Coupling",
         es: "Acoplamiento entre monzón y ciclón",
@@ -323,6 +515,17 @@ window.SITE_DATA = {
   // PUBLICATIONS — formal list shown at the bottom of research.html
   // --------------------------------------------------------------------------
   publications: [
+    {
+      year: 2026,
+      authors: "Ocegueda Sanchez, J. A., Chavas, D. R., & Baldwin, J. W.",
+      title: {
+        en: "The Importance of Seed Diversity and Tropical Cyclone Development in the Eastern and Central North Pacific",
+        es: "La importancia de la diversidad de semillas y el desarrollo de ciclones tropicales en el Pacífico Norte oriental y central",
+      },
+      venue: { en: "JGR: Atmospheres (to be submitted)", es: "JGR: Atmospheres (por enviarse)" },
+      tag: { en: "In prep.", es: "En prep." },
+      note: { en: "Soon", es: "Pronto" },   // shown instead of a "Read" link until there's a URL
+    },
     {
       year: 2025,
       authors: "Ocegueda Sanchez, J. A., Chavas, D. R., & Jones, J. J.",
@@ -390,8 +593,8 @@ window.SITE_DATA = {
             es: "Donde se está haciendo el doctorado. Chavas Group, cuarto piso de HAMP.",
           },
           story: {
-            en: "Since 2022: the GRL landfall paper, the ITCZ breakdown climatology, MPAS terrain-surgery runs on the Negishi cluster, plus organizing Storm Snacks, TAing the hurricanes course, and founding ClimART.",
-            es: "Desde 2022: el artículo de llegadas a tierra en GRL, la climatología de rupturas de la ZCIT, simulaciones de cirugía de terreno con MPAS en el clúster Negishi, además de organizar Storm Snacks, ser TA del curso de huracanes y fundar ClimART.",
+            en: "Since 2022: the GRL landfall paper, the seed-diversity paper, the ITCZ-breakdown classifier, MPAS terrain-surgery runs on the Negishi cluster, plus organizing Storm Snacks, TAing the hurricanes course, and founding ClimART.",
+            es: "Desde 2022: el artículo de llegadas a tierra en GRL, el artículo de diversidad de semillas, el clasificador de rupturas de la ZCIT, simulaciones de cirugía de terreno con MPAS en el clúster Negishi, además de organizar Storm Snacks, ser TA del curso de huracanes y fundar ClimART.",
           },
         },
         {
@@ -445,6 +648,58 @@ window.SITE_DATA = {
             es: "Veinticinco mil geocientíficos en un edificio son un sistema meteorológico propio. El formato iPóster permitió animaciones en vez de papel, un adelanto de cómo terminaría contando esta historia desde entonces.",
           },
         },
+        {
+          // The QR code on the AGU26 poster points to https://langosmon.github.io/agu26/
+          // (agu26/index.html forwards to agu26/methods-brief.pdf). Keep that folder.
+          id: "agu26",
+          date: "2026-12-07",
+          until: "2026-12-11",          // shows the "Next stop" callout + highlighted pin until this day
+          when: { en: "7–11 Dec 2026", es: "7–11 dic 2026" },
+          tag: { en: "Conference", es: "Congreso" },
+          title: {
+            en: "AGU26: an ITCZ-breakdown talk + a mountains-and-hurricanes poster",
+            es: "AGU26: charla de rupturas de la ZCIT + póster de montañas y huracanes",
+          },
+          brief: {
+            en: "Two presentations at the Moscone Center, both with Dan Chavas and Jane Baldwin (UC Irvine).",
+            es: "Dos presentaciones en el Moscone Center, ambas con Dan Chavas y Jane Baldwin (UC Irvine).",
+          },
+          schedule: [
+            {
+              label: { en: "Talk", es: "Charla" },
+              when: { en: "Tue 8 Dec · 15:25–15:35", es: "mar 8 dic · 15:25–15:35" },
+              where: {
+                en: "Moscone West, Room 3001 · A23H-08 · A Multidecadal Climatology of ITCZ Breakdown Events Using a Portable, Physics-Based Classification Framework",
+                es: "Moscone West, sala 3001 · A23H-08 · A Multidecadal Climatology of ITCZ Breakdown Events Using a Portable, Physics-Based Classification Framework",
+              },
+            },
+            {
+              label: { en: "Poster", es: "Póster" },
+              when: { en: "Fri 11 Dec · 08:30–12:00", es: "vie 11 dic · 08:30–12:00" },
+              where: {
+                en: "Moscone South, Poster Hall ABC · A51Z-0706 · Why Does the East Pacific Produce Tropical Cyclones? The Role of Orography and the ITCZ for Tropical Cyclone Genesis",
+                es: "Moscone South, sala de pósteres ABC · A51Z-0706 · Why Does the East Pacific Produce Tropical Cyclones? The Role of Orography and the ITCZ for Tropical Cyclone Genesis",
+              },
+            },
+          ],
+          story: {
+            en: "The poster's punchline: flatten the Andes and the Central American mountains in a global model and only about a third of East Pacific storms remain. The QR code on the poster opens the two-page methods brief, also below with the poster itself.",
+            es: "El remate del póster: aplana los Andes y las montañas de Centroamérica en un modelo global y solo queda cerca de un tercio de las tormentas del Pacífico Oriental. El código QR del póster abre el resumen de métodos de dos páginas, que también está aquí abajo junto con el póster.",
+          },
+          openMaterials: true,          // materials start expanded for this entry
+          materials: [
+            { kind: "qr", src: "assets/places/agu26-qr.svg", href: "https://langosmon.github.io/agu26/",
+              label: { en: "QR code on the poster", es: "Código QR del póster" },
+              note: {
+                en: "Scan it to open the two-page *methods in brief*: model setup, terrain experiments, tracking and statistics.",
+                es: "Escanéalo para abrir el *resumen de métodos* de dos páginas: configuración del modelo, experimentos de terreno, rastreo y estadística.",
+              } },
+            { kind: "pdf", src: "agu26/methods-brief.pdf", preview: "agu26/methods-brief.webp",
+              label: { en: "Methods in brief (2 pages)", es: "Resumen de métodos (2 páginas)" } },
+            { kind: "pdf", src: "assets/places/agu2026-poster-draft.pdf", preview: "assets/places/agu2026-poster-draft.webp",
+              label: { en: "Poster (draft; final version after AGU)", es: "Póster (borrador; versión final después de AGU)" } },
+          ],
+        },
       ],
     },
     {
@@ -494,7 +749,7 @@ window.SITE_DATA = {
             es: "Una reunión pequeña y afilada sobre quiénes de verdad salen lastimados por los huracanes. Presentar ciencia de llegadas a tierra mexicanas en medio del Pacífico se sintió exactamente correcto.",
           },
           materials: [
-            { kind: "pdf", src: "assets/places/shrcc2024-poster.pdf", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
+            { kind: "pdf", src: "assets/places/shrcc2024-poster.pdf", preview: "assets/places/shrcc2024-poster.webp", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
           ],
         },
       ],
@@ -525,7 +780,7 @@ window.SITE_DATA = {
             es: "El congreso bisagra: de a dónde van las tormentas (llegadas a tierra) a de dónde vienen (semillas). Las semillas de rupturas de la ZCIT resultaron girar más rápido y ser más profundas que las de las ondas.",
           },
           materials: [
-            { kind: "pdf", src: "assets/places/agu2024-poster.pdf", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
+            { kind: "pdf", src: "assets/places/agu2024-poster.pdf", preview: "assets/places/agu2024-poster.webp", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
           ],
         },
       ],
@@ -565,6 +820,25 @@ window.SITE_DATA = {
             en: "Hosted by Rosimar Ríos-Berríos. A week of hallway conversations with the people who build the models I run. The seed-types story sharpened fast here.",
             es: "Con Rosimar Ríos-Berríos como anfitriona. Una semana de conversaciones de pasillo con quienes construyen los modelos que yo corro. La historia de tipos de semillas se afiló rápido aquí.",
           },
+        },
+        {
+          id: "ncar2026",
+          date: "2026-08-03",
+          when: { en: "Aug–Sep 2026", es: "ago–sep 2026" },
+          tag: { en: "Internship", es: "Pasantía" },
+          title: { en: "NSF NCAR internship at MMM, with Rosi Ríos-Berríos", es: "Pasantía en NSF NCAR (MMM), con Rosi Ríos-Berríos" },
+          brief: {
+            en: "Tracking tropical cyclones and their seeds in a 3-km MPAS aquaplanet: an Earth with no land.",
+            es: "Rastreando ciclones tropicales y sus semillas en un aquaplaneta MPAS de 3 km: una Tierra sin continentes.",
+          },
+          story: {
+            en: "A year after the CELCIUS week, back at MMM for the real thing: 29-million-cell simulations, a tracker that first found 27 million fake lows (lossy compression!), and a classifier that refused to transfer. Every one of those was a lesson. The globe on my home page comes from these runs.",
+            es: "Un año después de la semana CELCIUS, de vuelta en MMM en serio: simulaciones de 29 millones de celdas, un rastreador que primero encontró 27 millones de bajas falsas (¡compresión con pérdida!) y un clasificador que se negó a transferirse. Cada una fue una lección. El globo de mi página de inicio viene de estas corridas.",
+          },
+          materials: [
+            { kind: "video", src: "assets/research/aquaplanet-3km-globe.mp4", poster: "assets/research/aquaplanet-3km-globe-poster.jpg",
+              label: { en: "The 3-km aquaplanet", es: "El aquaplaneta de 3 km" } },
+          ],
         },
       ],
     },
@@ -620,7 +894,7 @@ window.SITE_DATA = {
             es: "La animación del enrollamiento de vórtices en el póster hizo el reclutamiento; el código QR trajo a la gente aquí. Si fuiste tú: bienvenido.",
           },
           materials: [
-            { kind: "pdf", src: "assets/places/agu2025-poster.pdf", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
+            { kind: "pdf", src: "assets/places/agu2025-poster.pdf", preview: "assets/places/agu2025-poster.webp", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
             { kind: "video", src: "assets/places/itcz-vortex-agu25.mp4", poster: "assets/places/itcz-vortex-agu25-poster.jpg",
               label: { en: "ITCZ vortex roll-up animation", es: "Animación del enrollamiento de vórtices de la ZCIT" } },
           ],
@@ -644,8 +918,8 @@ window.SITE_DATA = {
             es: "El mismo litoral que el huracán Hilary empapó en 2023, ahora lleno de científicos de huracanes. Traer a casa un premio de la AMS por ciencia de semillas del Pacífico Oriental se sintió como si por fin la cuenca recibiera lo suyo.",
           },
           materials: [
-            { kind: "pdf", src: "assets/places/ams2026-poster.pdf", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
-            { kind: "pdf", src: "assets/places/ams2026-award.pdf", label: { en: "Award certificate", es: "Certificado del premio" } },
+            { kind: "pdf", src: "assets/places/ams2026-poster.pdf", preview: "assets/places/ams2026-poster.webp", label: { en: "Poster (PDF)", es: "Póster (PDF)" } },
+            { kind: "pdf", src: "assets/places/ams2026-award.pdf", preview: "assets/places/ams2026-award.webp", label: { en: "Award certificate", es: "Certificado del premio" } },
           ],
         },
       ],
@@ -653,46 +927,30 @@ window.SITE_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // SCIENCE MAPS — Streamlit apps embedded via iframe, grouped into in-page
-  // tabs (one tab per `groups` entry). Each app needs a public Streamlit
-  // Cloud URL (or local dev URL for testing). The `?embed=true` query strips
-  // Streamlit's menu so it looks integrated.
-  // `pending: true` on an app renders a "coming online" card instead of the
-  // iframe — flip it to false (or delete the line) once the app is deployed.
+  // SCIENCE MAPS — science-maps.html. A list of `sections`; each one holds
+  // either `apps` (Streamlit apps: embedded only when the visitor clicks
+  // "Launch", so the page itself loads instantly) or `links` (cards that
+  // point to other sites). `feature: true` makes a link card full-width.
+  // For an app: keep `?embed=true` on embedUrl (it hides Streamlit's menu).
   // --------------------------------------------------------------------------
   scienceMaps: {
     intro: {
-      en: "Interactive climate maps hosted on Streamlit Cloud, with tropical cyclone diagnostics on one tab and general ERA5 reanalysis browsing on the other.",
-      es: "Mapas climáticos interactivos alojados en Streamlit Cloud, con diagnósticos de ciclones tropicales en una pestaña y exploración general del reanálisis ERA5 en la otra.",
+      en: "Interactive maps of the atmosphere: my ERA5 reanalysis browsers, plus the much faster map tools from the Chavas lab, including the home of the ventilated potential intensity (vPI) maps.",
+      es: "Mapas interactivos de la atmósfera: mis exploradores del reanálisis ERA5, más las herramientas de mapas del laboratorio Chavas, mucho más rápidas, incluido el hogar de los mapas de intensidad potencial ventilada (vPI).",
     },
-    groups: [
-      {
-        key: "tcdiag",
-        label: { en: "TC Diagnostics", es: "Diagnósticos de CT" },
-        desc: {
-          en: "Tropical cyclone genesis and intensity diagnostics computed from ERA5 with the lab's [tcpyVPI](https://github.com/drchavas/tcpyVPI) package: ventilated potential intensity (vPI), potential intensity (PI), the ventilation index, and the ventilated genesis potential index (GPIv), following *Chavas, Camargo & Tippett (2025, J. Climate)*.",
-          es: "Diagnósticos de génesis e intensidad de ciclones tropicales calculados a partir de ERA5 con [tcpyVPI](https://github.com/drchavas/tcpyVPI), el paquete del laboratorio: intensidad potencial ventilada (vPI), intensidad potencial (PI), el índice de ventilación y el índice de potencial de génesis ventilado (GPIv), siguiendo a *Chavas, Camargo y Tippett (2025, J. Climate)*.",
-        },
-        apps: [
-          {
-            title: { en: "vPI · PI · Ventilation · GPIv", es: "vPI · PI · Ventilación · GPIv" },
-            desc: {
-              en: "A 1980–2022 climatology of seven diagnostics: monthly and seasonal (JJA / SON / JJASON) means, plus daily 6-hourly maps with anomalies against the long-term climatology.",
-              es: "Una climatología 1980–2022 de siete diagnósticos: medias mensuales y estacionales (JJA / SON / JJASON), más mapas diarios cada 6 horas con anomalías respecto a la climatología de largo plazo.",
-            },
-            pending: false,   // live at tcvpi-plots.streamlit.app
-            embedUrl: "https://tcvpi-plots.streamlit.app/?embed=true&embed_options=hide_loading_screen",
-            openUrl:  "https://tcvpi-plots.streamlit.app/",
-            repo:     "https://github.com/Langosmon/TCdiag_streamlit",
-          },
-        ],
-      },
+    // Shown on every app's launch screen (an app can override it with its own `note`)
+    launchNote: {
+      en: "The app reads ERA5 live from NCAR's Research Data Archive, so the first map can take 30–60 s, longer if the app has been asleep.",
+      es: "La app lee ERA5 en vivo del Research Data Archive de NCAR, así que el primer mapa puede tardar de 30 a 60 s, más si la app estaba dormida.",
+    },
+    sections: [
       {
         key: "era5",
-        label: { en: "ERA5 Reanalysis", es: "Reanálisis ERA5" },
+        label: { en: "My apps", es: "Mis apps" },
+        title: { en: "ERA5, *any month or hour.*", es: "ERA5, *cualquier mes u hora.*" },
         desc: {
-          en: "General ERA5 reanalysis browsing. Variables span surface fields (SST, CAPE, MSLP, 10-m winds, 2-m temperature) and pressure levels (PV, geopotential, winds, humidity, vorticity). Draw a box on any map to rescale the colour-bar to that region.",
-          es: "Exploración general del reanálisis ERA5. Variables: campos de superficie (SST, CAPE, MSLP, vientos a 10 m, temperatura a 2 m) y niveles de presión (PV, geopotencial, vientos, humedad, vorticidad). Dibuja un recuadro en cualquier mapa para reescalar la barra de color a esa región.",
+          en: "Browse the ERA5 reanalysis: surface fields (SST, CAPE, MSLP, 10-m winds, 2-m temperature) and pressure levels (PV, geopotential, winds, humidity, vorticity). Draw a box on any map to rescale the colour bar to that region.",
+          es: "Explora el reanálisis ERA5: campos de superficie (SST, CAPE, MSLP, vientos a 10 m, temperatura a 2 m) y niveles de presión (PV, geopotencial, vientos, humedad, vorticidad). Dibuja un recuadro en cualquier mapa para reescalar la barra de color a esa región.",
         },
         apps: [
           {
@@ -717,8 +975,72 @@ window.SITE_DATA = {
           },
         ],
       },
+      {
+        key: "vpi",
+        label: { en: "Tropical cyclone potential intensity", es: "Intensidad potencial de ciclones tropicales" },
+        title: { en: "vPI, PI, ventilation & GPIv, *from the source.*", es: "vPI, PI, ventilación y GPIv, *desde la fuente.*" },
+        desc: {
+          en: "These diagnostics used to have their own app here. They now point to their home: Dan Chavas's explorer, built on his ventilated potential intensity theory (*Chavas, Camargo & Tippett 2025, J. Climate*) and his archived dataset. It is faster, and it stays up to date.",
+          es: "Estos diagnósticos tenían su propia app aquí. Ahora apuntan a su hogar: el explorador de Dan Chavas, construido sobre su teoría de intensidad potencial ventilada (*Chavas, Camargo y Tippett 2025, J. Climate*) y su conjunto de datos archivado. Es más rápido y se mantiene al día.",
+        },
+        links: [
+          {
+            feature: true,
+            kicker: { en: "Chavas lab · tcpyVPI", es: "Laboratorio Chavas · tcpyVPI" },
+            title: { en: "Ventilated potential intensity explorer", es: "Explorador de intensidad potencial ventilada" },
+            desc: {
+              en: "Monthly maps of ventilated potential intensity (vPI), potential intensity (PI), the ventilation index and the ventilated genesis potential index (GPIv) from ERA5, with anomalies against a baseline you choose, computed right in your browser.",
+              es: "Mapas mensuales de intensidad potencial ventilada (vPI), intensidad potencial (PI), el índice de ventilación y el índice de potencial de génesis ventilado (GPIv) a partir de ERA5, con anomalías respecto a la línea base que elijas, calculadas directo en tu navegador.",
+            },
+            links: [
+              { label: { en: "Open the explorer", es: "Abrir el explorador" }, url: "https://web.ics.purdue.edu/~dchavas/extremewx/tc/tcvpi.html#every-month" },
+              { label: { en: "tcpyVPI code", es: "Código tcpyVPI" }, url: "https://github.com/drchavas/tcpyVPI" },
+              { label: { en: "Dataset (Zenodo DOI)", es: "Datos (DOI de Zenodo)" }, url: "https://doi.org/10.5281/zenodo.23962176" },
+            ],
+          },
+        ],
+      },
+      {
+        key: "lab",
+        label: { en: "Elsewhere in the lab", es: "En otras partes del laboratorio" },
+        title: { en: "More maps from *the Chavas lab.*", es: "Más mapas del *laboratorio Chavas.*" },
+        desc: {
+          en: "These apps precompute their data and draw every map right in your browser, so they open instantly.",
+          es: "Estas apps precalculan sus datos y dibujan cada mapa directo en tu navegador, así que abren al instante.",
+        },
+        links: [
+          {
+            kicker: { en: "Hub", es: "Portal" },
+            title: { en: "ExtremeWX", es: "ExtremeWX" },
+            desc: {
+              en: "The lab's hub for weather and climate extremes, including EarthVis: an animated globe of ERA5 monthly climatologies with flowing 850-hPa winds.",
+              es: "El portal del laboratorio sobre extremos del tiempo y el clima, con EarthVis: un globo animado de climatologías mensuales de ERA5 con vientos de 850 hPa en movimiento.",
+            },
+            url: "https://extremewx.org",
+          },
+          {
+            kicker: { en: "Tropical cyclones", es: "Ciclones tropicales" },
+            title: { en: "TC Viewer", es: "TC Viewer" },
+            desc: {
+              en: "Every storm in the IBTrACS best-track archive: one storm, a day in history, a month or any date range, refreshed every six hours.",
+              es: "Cada tormenta del archivo IBTrACS: una tormenta, un día de la historia, un mes o cualquier rango de fechas, actualizado cada seis horas.",
+            },
+            url: "https://tcviewer.org",
+          },
+          {
+            kicker: { en: "ENSO", es: "ENOS" },
+            title: { en: "El Niño / La Niña", es: "El Niño / La Niña" },
+            desc: {
+              en: "Type a place and see how El Niño and La Niña typically shift its weather, with side-by-side composite maps.",
+              es: "Escribe un lugar y ve cómo El Niño y La Niña suelen cambiar su clima, con mapas compuestos lado a lado.",
+            },
+            url: "https://elninolanina.org",
+          },
+        ],
+      },
     ],
   },
+
 
   // --------------------------------------------------------------------------
   // CV — embedded PDF

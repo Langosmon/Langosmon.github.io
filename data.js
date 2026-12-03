@@ -840,16 +840,18 @@ evidence: {
       ],
     },
     {
-      city: "Leeds, UK",
-      lat: 53.8067, lon: -1.5550,
+      // Held in Cambridge; organised by NCAS with the University of Leeds
+      city: "Cambridge, UK",
+      lat: 52.2053, lon: 0.1218,
       entries: [
         {
-          date: "2025-09-08",
+          date: "2025-09-07",
+          when: { en: "7–19 Sep 2025", es: "7–19 sep 2025" },
           tag: { en: "Summer school", es: "Escuela de verano" },
           title: { en: "NCAS Climate Modelling Summer School", es: "Escuela de Verano de Modelación Climática NCAS" },
           brief: {
-            en: "80 hours inside climate models with the National Centre for Atmospheric Science, where SpeedyWeather.jl entered my life.",
-            es: "80 horas dentro de los modelos climáticos con el National Centre for Atmospheric Science, donde SpeedyWeather.jl entró a mi vida.",
+            en: "80 hours inside climate models with the National Centre for Atmospheric Science (run with the University of Leeds), where SpeedyWeather.jl entered my life.",
+            es: "80 horas dentro de los modelos climáticos con el National Centre for Atmospheric Science (organizada con la Universidad de Leeds), donde SpeedyWeather.jl entró a mi vida.",
           },
           story: {
             en: "Dynamical cores by day, group project by night, trains to London on the weekend. The ITCZ experiments I started here grew into the rain-belt animation on the home page.",
